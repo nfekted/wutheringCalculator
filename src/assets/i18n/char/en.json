@@ -69,7 +69,6 @@
     "dmg": "Expected Common Enemy DMG (CRIT) ~Range",
     "dmgR": "Expected RES Enemy DMG (CRIT) ~Range",
     "showHelp": "Show colmuns help",
-    "description": "Description",
     "help1": "<b>Raw Damage</b>: It is your character's damage, ignoring any other type of mechanic (defense, resistance).<br/><u><b>Use Raw Damage column as a basis </b></u>to know if your character is better or worse, since it has no external variables.<br/><br/><b>Common Enemy DMG</b>: Damage stipulated on common enemies, without resistance to their element<br/><b>RES (resistent) Enemy DMG</b>: Damage stipulated on enemies with resistance to your element.<br/><u><b>In-game DMG is purely informative</b></u>, for better metrics use the Raw Damage column.",
     "delete": "Are you sure? This action can't be undone",
     "characters": {

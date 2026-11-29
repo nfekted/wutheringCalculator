@@ -24,18 +24,6 @@ interface Row {
   value: number;
 }
 
-/** Total damage of a list of steps and how many of them are damage hits */
-export function sumSteps(character: Character, steps: RotationStep[]): { total: number; hits: number } {
-  let total = 0, hits = 0;
-  for (const step of steps) {
-    const { value, type } = character.rotationHit(step);
-    if (type !== 'damage') continue;
-    total += value;
-    hits++;
-  }
-  return { total, hits };
-}
-
 /**
  * Editable list of the hits between the intro and the outro, with the damage of each one. Only the hits that can come next are
  * offered (sequence and states of the character); removing or moving a hit also removes the ones that can no longer come
