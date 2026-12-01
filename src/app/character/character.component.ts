@@ -16,26 +16,23 @@ import { DamageTableComponent } from './damage-table.component';
 
 interface StatField {
   key: keyof Stats;
-  /** Translation key prepended to the label (e.g. the skill name in "Skill Bonus %") */
-  prefix?: string;
-  label: string;
   visible?: (character: Character) => boolean;
 }
 
 const STAT_FIELDS: StatField[] = [
-  { key: 'hp', label: 'HP', visible: c => c.hpScale },
-  { key: 'dmg', label: 'ATK' },
-  { key: 'def', label: 'DEF', visible: c => c.defScale },
-  { key: 'cChance', label: 'Crit. Rate %' },
-  { key: 'cDmg', label: 'Crit. DMG %' },
-  { key: 'skillBonus', prefix: 'char.skill', label: 'Bonus %' },
-  { key: 'basicBonus', prefix: 'char.basic', label: 'Bonus %' },
-  { key: 'heavyBonus', prefix: 'char.heavy', label: 'Bonus %' },
-  { key: 'liberationBonus', label: 'Lib. Bonus %' },
-  { key: 'elementalBonus', prefix: 'char.elemental', label: 'DMG %' },
-  { key: 'echoBonus', label: 'Echo Bonus %', visible: c => c.usesEcho },
-  { key: 'healingBonus', label: 'Healing Bonus %', visible: c => c.data.hasHealing },
-  { key: 'energyRegen', label: 'Energy Regen %', visible: c => c.erScale },
+  { key: 'hp', visible: c => c.hpScale },
+  { key: 'dmg' },
+  { key: 'def', visible: c => c.defScale },
+  { key: 'cChance' },
+  { key: 'cDmg' },
+  { key: 'skillBonus' },
+  { key: 'basicBonus' },
+  { key: 'heavyBonus' },
+  { key: 'liberationBonus' },
+  { key: 'elementalBonus' },
+  { key: 'echoBonus', visible: c => c.usesEcho },
+  { key: 'healingBonus', visible: c => c.data.hasHealing },
+  { key: 'energyRegen', visible: c => c.erScale },
 ];
 
 @Component({

@@ -36,6 +36,7 @@
         "heavyBonus": "Heavy Bonus %",
         "liberationBonus": "Lib. Bonus %",
         "elementalBonus": "Elemental DMG %",
+        "echoBonus": "Echo Bonus %",
         "healingBonus": "Healing Bonus %",
         "energyRegen": "Energy Regen %"
     },

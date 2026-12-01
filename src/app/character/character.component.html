@@ -104,7 +104,7 @@
         <div class="mt-4 grid grid-cols-2 gap-4">
           @for (f of fields(); track f.key) {
             <label class="block text-xs text-mute" [class.col-span-2]="f.key === 'dmg'">
-              <span class="mb-1 block">{{ f.prefix ? (f.prefix | transloco) + ' ' : '' }}{{ f.label }}</span>
+              <span class="mb-1 block">{{ 'char.statRows.' + f.key | transloco }}</span>
               <!-- The attributes the Echos change are calculated: shown only, never written back by ngModel -->
               @if (locked(f)) {
                 <input type="number" class="ui-input bg-surface-2 text-sm" readonly [value]="character()[f.key]" />
