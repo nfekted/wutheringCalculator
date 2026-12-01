@@ -1,7 +1,8 @@
 import { Amplification, Stats, noAmplification } from './damage-engine';
 import { CoordinatedAttack, Hit, HitKey, HitKind, OutroBuff, RotationStep, StatBuff, TeamField, CharacterStatus, StatusMax } from '../data/character-data.model';
 import { Character } from '../shared/models/character.model';
-import { NEGATIVE_STATUS, NegativeStatus, defFactor, statusHit, statusTick } from './negative-status';
+import { NEGATIVE_STATUS, NegativeStatus, defFactor, overflowName, statusHit, statusName, statusTick } from './negative-status';
+import { gameText } from './game-text';
 import { GearOutro, SonataTrigger } from '../data/echos/echo-data.model';
 import { SONATAS } from '../data/echos';
 import { weaponOutro, weaponTriggers } from '../data/weapons';
@@ -167,7 +168,7 @@ function simulate(segments: Segment[], memberCount: number, statuses = false): T
       const down = (NEGATIVE_STATUS[s.status].defDown ?? 0) * s.stacks;
       if (!down) continue;
       total += down;
-      row.buffs = [...row.buffs, `${NEGATIVE_STATUS[s.status].name} (-${down}% DEF)`];
+      row.buffs = [...row.buffs, `${statusName(s.status)} (-${down}% DEF)`];
     }
     if (row.damage && total) row.buffed *= defFactor(Math.min(100, total) / 100);
     rows.push(row);
@@ -201,12 +202,12 @@ function simulate(segments: Segment[], memberCount: number, statuses = false): T
   }
   /** A tick of a status, with the boosts on it */
   /** `extra`: a raise of its DMG Multiplier (in %), named in the row */
-  const tickRow = (s: ActiveStatus, rotation: number, boosts: typeof statusBoosts, name = NEGATIVE_STATUS[s.status].name, extra?: { label: string; value: number }) => {
+  const tickRow = (s: ActiveStatus, rotation: number, boosts: typeof statusBoosts, name = statusName(s.status), extra?: { label: string; value: number }) => {
     boosts = [...boosts, ...[...alwaysBoosts.values()].filter(b => !b.statuses || b.statuses.includes(s.status)).map(b => ({ ...b, status: s.status }))];
     const base = statusTick(s.status, s.stacks, s.overflow) * (1 + (extra?.value ?? 0) / 100);
     const crit = tickCrits.get(s.status);
     const buffed = base * (1 + boosts.reduce((sum, b) => sum + b.amplification, 0) / 100) * (crit?.value ?? 1);
-    const overflow = s.overflow ? ` + ${NEGATIVE_STATUS[s.status].overflow!.name} (${s.overflow})` : '';
+    const overflow = s.overflow ? ` + ${overflowName(s.status)} (${s.overflow})` : '';
     pushRow({ rotation, slot: s.slot, step: s.step, name: `${name} (${s.stacks})${overflow}${extra?.label ?? ''}`, buffs: [...boosts.map(b => b.label), ...crit ? [crit.label] : []], damage: true, base, buffed, auto: true });
     s.overflow = 0;
   };
@@ -471,7 +472,7 @@ function simulate(segments: Segment[], memberCount: number, statuses = false): T
         if (frostbind?.hits.includes(key) && added.stacks >= frostbind.stacks) added.stacks -= frostbind.stacks;
         if (added.stacks <= 0) onTarget = onTarget.filter(s => s !== added);
       }
-      else if (convert) tickRow(added, rotation, statusBoosts.filter(b => b.status === rule.status), `${data.name} → ${convert}`);
+      else if (convert) tickRow(added, rotation, statusBoosts.filter(b => b.status === rule.status), `${statusName(rule.status)} → ${convert}`);
       // At the max (or over the early limit), a status that bursts deals its hit with its max stacks and is gone (or 1 stack stays)
       else if (data.burstAtMax && (added.stacks >= maxOf(rule.status) || (early !== undefined && added.stacks > early))) {
         tickRow({ ...added, stacks: maxOf(rule.status) }, rotation, statusBoosts.filter(b => b.status === rule.status));
@@ -549,7 +550,7 @@ function simulate(segments: Segment[], memberCount: number, statuses = false): T
         else if (incoming !== undefined) give(character, slot, buff, incoming);
       });
       for (const boost of gear.flatMap(g => g.statusAmplification ?? [])) {
-        const label = `${character.name}: ${boost.name} (${NEGATIVE_STATUS[boost.status].name} +${boost.value}%)`;
+        const label = `${character.name}: ${boost.name} (${statusName(boost.status)} +${boost.value}%)`;
         statusBoosts = [...statusBoosts.filter(b => b.label !== label), { status: boost.status, amplification: boost.value, intervalRate: 1, points: boost.duration, label }];
       }
       for (const rule of statuses ? rulesOf(character) : []) {
@@ -717,11 +718,11 @@ function simulate(segments: Segment[], memberCount: number, statuses = false): T
         trigger.buffs.forEach(buff => give(character, slot, buff));
         if (trigger.heal) {
           const value = character.hp * trigger.heal.value / 100 * (1 + character.healingBonus / 100);
-          pushRow({ rotation, slot, step: giver, name: `${trigger.heal.name} (heal)`, buffs: [], damage: false, base: value, buffed: value, auto: true });
+          pushRow({ rotation, slot, step: giver, name: `${trigger.heal.name} (${gameText('game.heal')})`, buffs: [], damage: false, base: value, buffed: value, auto: true });
         }
         const boost = trigger.statusAmplification;
         if (boost) {
-          const label = `${character.name}: ${boost.name} (${NEGATIVE_STATUS[boost.status].name} +${boost.value}%)`;
+          const label = `${character.name}: ${boost.name} (${statusName(boost.status)} +${boost.value}%)`;
           statusBoosts = [...statusBoosts.filter(b => b.label !== label), { status: boost.status, amplification: boost.value, intervalRate: 1, points: boost.duration, label }];
         }
       }
@@ -920,12 +921,12 @@ function scaled(character: Character, buff: StatBuff, count = 1): StatBuff {
 }
 
 function outroLabel(buff: OutroBuff): string {
-  const kind = buff.amplification === 'elemental' ? buff.element! : buff.amplification;
-  return `${kind[0].toUpperCase() + kind.slice(1)} +${buff.value}%`;
+  const kind = buff.amplification === 'elemental' ? gameText(`game.element.${buff.element!}`) : gameText(`game.amplification.${buff.amplification}`);
+  return `${kind} +${buff.value}%`;
 }
 
 function statLabel(buff: StatBuff): string {
   if (buff.stat === 'flatAtk') return `${buff.name} (ATK +${buff.value})`;
-  const stat = { atk: 'ATK', def: 'DEF', damageBonus: 'DMG', elementalBonus: 'Elemental DMG', liberationBonus: 'Liberation DMG', heavyBonus: 'Heavy DMG', skillBonus: 'Skill DMG', basicBonus: 'Basic DMG', echoBonus: 'Echo DMG', critRate: 'Crit. Rate', critDamage: 'Crit. DMG', multiplier: 'DMG Multiplier', amplification: 'DMG Amplification', defIgnore: 'DEF Ignored', hp: 'HP', healingBonus: 'Healing Bonus' }[buff.stat];
+  const stat = gameText(`game.stat.${buff.stat}`);
   return `${buff.name} (${stat} +${buff.value}%)`;
 }

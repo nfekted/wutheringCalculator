@@ -30,5 +30,61 @@
         "2": "<b>Version 1.1</b>:<br/><ul><li>Adicionado Camellya, até Wuthering V 1.4 - When the Night Knocks.</li><ul/>",
         "versions": "Versões",
         "future": "<b>Planejamento futuro</b>:<ul><li>Ferramenta: Crie sua própria rotação de comandos.</li><li>Crie sua própria equipe.</li><li>Comparador: equipe vs equipe.</li><li>Versão Desktop.</li></ul>"
+    },
+    "game": {
+        "element": {
+            "aero": "Pneumático",
+            "glacio": "Criogênico",
+            "electro": "Voltaico",
+            "fusion": "Térmico",
+            "havoc": "Aniquilante",
+            "spectro": "Fotônico"
+        },
+        "weapon": {
+            "rectifier": "Retificador",
+            "sword": "Espada",
+            "broadblade": "Espadão",
+            "gauntlets": "Manoplas",
+            "pistols": "Pistolas"
+        },
+        "status": {
+            "aeroErosion": "Erosão Pneumática",
+            "spectroFrazzle": "Estridência Fotônica",
+            "electroFlare": "Clarão Voltaico",
+            "electroFlareOverflow": "Fúria Elétrica",
+            "fusionBurst": "Estouro Térmico",
+            "glacioChafe": "Esfoladura Criogênica",
+            "havocBane": "Ruína Aniquilante"
+        },
+        "heal": "Cura",
+        "amplification": {
+            "all": "Todos",
+            "elemental": "Elemental",
+            "basic": "Básico",
+            "heavy": "ATQ Pesado",
+            "skill": "Habilidade",
+            "liberation": "Liberação",
+            "echo": "Echo",
+            "coordinated": "Coordenado"
+        },
+        "stat": {
+            "atk": "ATK",
+            "flatAtk": "ATK",
+            "def": "DEF",
+            "damageBonus": "DMG",
+            "elementalBonus": "Dano Elemental",
+            "liberationBonus": "Dano de Liberação",
+            "heavyBonus": "Dano de ATQ Pesado",
+            "skillBonus": "Dano de Habilidade",
+            "basicBonus": "Dano de ATQ Básico",
+            "echoBonus": "Dano de Echo",
+            "critRate": "Taxa Crít.",
+            "critDamage": "Dano Crít.",
+            "multiplier": "Multiplicador de DMG",
+            "amplification": "Amplificação de DMG",
+            "defIgnore": "DEF Ignorada",
+            "hp": "HP",
+            "healingBonus": "Bônus de Cura"
+        }
     }
 }

@@ -6,7 +6,7 @@ import { sameAttribute } from '../core/stat-engine';
 /** Name of an Echo attribute as the game shows it (names in `char.attr`), e.g. "ATK %", "ATK" (flat) or "Glacio DMG Bonus %" */
 export function attributeLabel(attribute: EchoAttribute, transloco: TranslocoService): string {
   const element = attribute.element ?? '';
-  const name = transloco.translate(`char.attr.${attribute.stat}`, { element: element.charAt(0).toUpperCase() + element.slice(1) });
+  const name = transloco.translate(`char.attr.${attribute.stat}`, { element: element && transloco.translate(`game.element.${element}`) });
   return name + (attribute.flat ? '' : ' %');
 }
 

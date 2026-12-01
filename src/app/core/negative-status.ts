@@ -1,10 +1,10 @@
 import { statusTickValue } from './damage-engine';
+import { gameText } from './game-text';
 
 /** A Negative Status on the target: it deals damage on its own, every `interval` points while it lasts */
 export type NegativeStatus = 'aeroErosion' | 'spectroFrazzle' | 'electroFlare' | 'fusionBurst' | 'glacioChafe' | 'havocBane';
 
 export interface NegativeStatusData {
-  name: string;
   /** Max stacks, before anything raises it */
   max: number;
   /** In points; shared by every stack, a new stack starts it over. Without it, each tick takes 1 stack and it ends at 0 */
@@ -24,32 +24,42 @@ export interface NegativeStatusData {
   /** No damage: each stack takes this % of the DEF of the target (it only lasts its duration) */
   defDown?: number;
   /** Stacks applied over the max go to this one, up to `max` (raised as the status): each one adds `perStack`% to the next tick, which takes them all */
-  overflow?: { name: string; max: number; perStack: number };
+  overflow?: { max: number; perStack: number };
 }
 
 export const NEGATIVE_STATUS: Record<NegativeStatus, NegativeStatusData> = {
-  aeroErosion: { name: 'Aero Erosion', max: 3, duration: 15, interval: 3, stacks: [0.36, 0.899, 1.799, 2.698, 3.597, 4.497], extraPerStack: 0.8995 },
+  aeroErosion: { max: 3, duration: 15, interval: 3, stacks: [0.36, 0.899, 1.799, 2.698, 3.597, 4.497], extraPerStack: 0.8995 },
   spectroFrazzle: {
-    name: 'Spectro Frazzle', max: 10, interval: 3,
+    max: 10, interval: 3,
     stacks: [0.24, 0.4355, 0.6298, 0.8251, 1.02, 1.216, 1.409, 1.605, 1.8, 1.995], extraPerStack: 0.195,
   },
   // Not official yet: 1 stack x1, +0.5 for each other one
   electroFlare: {
-    name: 'Electro Flare', max: 10, duration: 10, interval: 3, stacks: [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5], extraPerStack: 0.5,
-    halvesOnTick: true, overflow: { name: 'Electro Rage', max: 10, perStack: 10 },
+    max: 10, duration: 10, interval: 3, stacks: [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5], extraPerStack: 0.5,
+    halvesOnTick: true, overflow: { max: 10, perStack: 10 },
   },
   // Not official yet: each step 2.5 more than the one before
   fusionBurst: {
-    name: 'Fusion Burst', max: 10, interval: 0, stacks: [2, 5, 10, 17.5, 27.5, 40, 55, 72.5, 92.5, 115, 140, 167.5, 197.5], extraPerStack: 0, extraGrowth: 2.5,
+    max: 10, interval: 0, stacks: [2, 5, 10, 17.5, 27.5, 40, 55, 72.5, 92.5, 115, 140, 167.5, 197.5], extraPerStack: 0, extraGrowth: 2.5,
     burstAtMax: true,
   },
   // Not official yet: 0.35 for each stack; at the max the target is Frozen (no damage) and the stacks are gone
   glacioChafe: {
-    name: 'Glacio Chafe', max: 10, interval: 0, stacks: [0.35, 0.7, 1.05, 1.4, 1.75, 2.1, 2.45, 2.8, 3.15, 3.5], extraPerStack: 0.35,
+    max: 10, interval: 0, stacks: [0.35, 0.7, 1.05, 1.4, 1.75, 2.1, 2.45, 2.8, 3.15, 3.5], extraPerStack: 0.35,
     burstAtMax: true, hitOnApply: true,
   },
-  havocBane: { name: 'Havoc Bane', max: 3, duration: 15, interval: 0, stacks: [0], extraPerStack: 0, defDown: 2 },
+  havocBane: { max: 3, duration: 15, interval: 0, stacks: [0], extraPerStack: 0, defDown: 2 },
 };
+
+/** Name of the status (names in `game.status`) */
+export function statusName(status: NegativeStatus): string {
+  return gameText(`game.status.${status}`);
+}
+
+/** Name of the overflow of the status (e.g. Electro Rage) */
+export function overflowName(status: NegativeStatus): string {
+  return gameText(`game.status.${status}Overflow`);
+}
 
 /** Multiplier of a character level 90 (the level is fixed) */
 const LEVEL_MULTIPLIER = 3674;
