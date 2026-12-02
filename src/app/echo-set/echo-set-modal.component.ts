@@ -61,7 +61,6 @@ export class EchoSetModalComponent {
   private transloco = inject(TranslocoService);
   protected readonly label = (attribute: EchoAttribute) => attributeLabel(attribute, this.transloco);
   protected readonly getEcho = getEcho;
-  protected readonly getSonata = getSonata;
   protected readonly recommended = this.character().data.recommended;
 
   totalCost = computed(() => costWithout(this.slots(), -1));
@@ -165,7 +164,7 @@ export class EchoSetModalComponent {
           : bonus.stats?.some(stat => sonataStatApplies(stat, character.data.type, character.energyRegen)) ? 'counted'
           : bonus.triggers?.length ? 'rotation' : 'notCounted',
       }));
-      return { id, name: sonata?.name ?? '', pieces, bonuses };
+      return { id, pieces, bonuses };
     });
   }
 

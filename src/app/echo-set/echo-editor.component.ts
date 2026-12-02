@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { EchoAttribute, EchoCost, EchoData, EchoSlot } from '../data/echos/echo-data.model';
 import { CharacterRecommendation } from '../data/character-data.model';
-import { ECHO_VALUES, getSonata } from '../data/echos';
+import { ECHO_VALUES } from '../data/echos';
 import { sameAttribute } from '../core/stat-engine';
 import { attributeLabel, isRecommended } from './echo-attribute';
 
@@ -18,7 +18,7 @@ const SUB_COUNT = 5;
     <div class="space-y-4">
       <div>
         <p class="flex items-center gap-2 font-bold text-ink"><img [src]="'assets/img/echos/' + echo().id + '.webp'" alt="" class="h-10 w-10 shrink-0" (error)="$any($event.target).hidden = true" />{{ echo().name }}</p>
-        <p class="flex items-center gap-1 text-xs text-mute">{{ 'char.echoSet.cost' | transloco: { cost: echo().cost } }} · <img [src]="'assets/img/sonatas/' + sonata() + '.webp'" alt="" class="h-4 w-4 shrink-0" (error)="$any($event.target).hidden = true" />{{ sonataName }}</p>
+        <p class="flex items-center gap-1 text-xs text-mute">{{ 'char.echoSet.cost' | transloco: { cost: echo().cost } }} · <img [src]="'assets/img/sonatas/' + sonata() + '.webp'" alt="" class="h-4 w-4 shrink-0" (error)="$any($event.target).hidden = true" />{{ 'sonatas.' + sonata() + '.name' | transloco }}</p>
       </div>
 
       <div class="grid gap-4 sm:grid-cols-2">
@@ -89,7 +89,6 @@ export class EchoEditorComponent implements OnInit {
   private transloco = inject(TranslocoService);
   protected readonly label = (attribute: EchoAttribute) => attributeLabel(attribute, this.transloco);
   protected costValues = ECHO_VALUES.main[1];
-  protected sonataName = '';
   /** Index of the chosen main attribute in the options of the cost */
   protected main = 0;
   /** Index of each substat in the table, and its value; null when the row is empty */
@@ -97,7 +96,6 @@ export class EchoEditorComponent implements OnInit {
 
   ngOnInit() {
     this.costValues = ECHO_VALUES.main[this.echo().cost];
-    this.sonataName = getSonata(this.sonata())?.name ?? '';
     const slot = this.slot();
     this.main = Math.max(0, slot ? this.costValues.options.findIndex(option => sameAttribute(option, slot.main)) : 0);
     this.subs = Array.from({ length: SUB_COUNT }, (_, i) => {

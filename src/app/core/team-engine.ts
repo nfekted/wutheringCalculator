@@ -543,7 +543,7 @@ function simulate(segments: Segment[], memberCount: number, statuses = false): T
       // Extra damage of the Echos and Sonatas on the Outro
       for (const hit of gear.flatMap(g => g.hits ?? [])) {
         const value = character.extraHit(hit);
-        pushRow({ rotation, slot, step: { section: 'outro', index: 0 }, name: hit.name, buffs: [], damage: true, base: value, buffed: value, auto: true });
+        pushRow({ rotation, slot, step: { section: 'outro', index: 0 }, name: sonataText(hit.name), buffs: [], damage: true, base: value, buffed: value, auto: true });
       }
       [...character.data.outro.statBuffs ?? [], ...gear.flatMap(g => g.statBuffs ?? [])].forEach(buff => {
         if (buff.target !== 'incoming') give(character, slot, buff);
@@ -926,7 +926,20 @@ function outroLabel(buff: OutroBuff): string {
 }
 
 function statLabel(buff: StatBuff): string {
-  if (buff.stat === 'flatAtk') return `${buff.name} (ATK +${buff.value})`;
+  const name = sonataText(buff.name);
+  if (buff.stat === 'flatAtk') return `${name} (ATK +${buff.value})`;
   const stat = gameText(`game.stat.${buff.stat}`);
-  return `${buff.name} (${stat} +${buff.value}%)`;
+  return `${name} (${stat} +${buff.value}%)`;
+}
+
+/** Effects of the Sonatas with their own name, by i18n key (`sonatas.effects`) */
+const SONATA_EFFECTS: Record<string, string> = { "Xuanling's Feather": 'xuanlingFeather', "Chongming's Feather": 'chongmingFeather', Snowfall: 'snowfall' };
+
+/** A Sonata buff or hit name (with an optional suffix such as "(Heavy)") in the app language; any other name as it is */
+function sonataText(name: string): string {
+  const [, base, suffix] = name.match(/^(.*?)(?: \((Heavy|Echo|Unison|self)\))?$/)!;
+  const sonata = SONATAS.find(s => s.name === base);
+  const key = sonata ? `sonatas.${sonata.id}.name` : SONATA_EFFECTS[base] && `sonatas.effects.${SONATA_EFFECTS[base]}`;
+  if (!key) return name;
+  return suffix ? `${gameText(key)} (${gameText(`sonatas.suffix.${suffix.toLowerCase()}`)})` : gameText(key);
 }

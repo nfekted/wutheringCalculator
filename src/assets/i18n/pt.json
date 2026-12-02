@@ -91,5 +91,197 @@
             "hp": "HP",
             "healingBonus": "Bônus de Cura"
         }
+    },
+    "sonatas": {
+        "1": {
+            "2": "Fotônico DMG +10%.",
+            "5": "Fotônico DMG +30% por 15s após usar a Intro.",
+            "name": "Luz Celestial"
+        },
+        "2": {
+            "2": "Térmico DMG +10%",
+            "5": "Quando o Ressonante inflige Estouro Térmico nos inimigos, ganha os seguintes efeitos: ganha 10% de Bônus de Dano Térmico por 15s. Enquanto este efeito estiver ativo, usar o Outro concede ao Ressonante que entra 25% de Bônus de Dano Térmico por 15s.",
+            "name": "Espuma Cromática"
+        },
+        "3": {
+            "3": "Ao ganhar um Escudo, aumenta o ATK do Ressonante em 6% e o Dano Crít. em 4% por 4s. Este efeito pode ser ativado uma vez a cada 0,5s e acumula até 5 vezes.",
+            "name": "Coroa de Valor"
+        },
+        "4": {
+            "3": "Ter 0 de Energia de Ressonância aumenta a Taxa Crít. em 20% e concede 35% de Bônus de Dano de Echo Skill.",
+            "name": "Sonho do perdido"
+        },
+        "5": {
+            "2": "Regen. de Energia +10%.",
+            "5": "Aumenta o Dano de Ataque Coordenado do Ressonante em 80%. Ao acertar um crítico com o Ataque Coordenado, aumenta o ATK do Ressonante ativo em 20% por 4s.",
+            "name": "Hino Empíreo"
+        },
+        "6": {
+            "2": "Fotônico DMG +10%.",
+            "5": "Infligir Estridência Fotônica nos inimigos aumenta a Taxa Crít. em 20% por 15s. Atacar inimigos com 10 acúmulos de Estridência Fotônica concede 15% de Bônus de Dano Fotônico por 15s.",
+            "name": "Radiância Eterna"
+        },
+        "7": {
+            "3": "Causar Dano de Echo Skill aumenta a Taxa Crít. do ATQ Pesado em 20% por 6s. Causar Dano de ATQ Pesado aumenta a Taxa Crít. da Echo Skill em 20% por 6s. Enquanto os dois efeitos estiverem ativos, ganha 16% de Bônus de Dano Térmico.",
+            "name": "Sombra de chamas"
+        },
+        "8": {
+            "2": "Térmico DMG +10%.",
+            "5": "Usar a Liberação de Ressonância aumenta o Térmico DMG dos Ressonantes do time em 15% e o Dano de Liberação de Ressonância de quem a usou em 20%, por 35s.",
+            "name": "Pegada Flamegante"
+        },
+        "9": {
+            "2": "Voltaico DMG +10%",
+            "5": "Quando o Ressonante inflige Clarão Voltaico nos inimigos, ganha os seguintes efeitos: ganha 10% de Bônus de Dano Voltaico por 15s. Enquanto este efeito estiver ativo, usar o Outro concede ao Ressonante que entra 25% de Bônus de Dano Voltaico por 15s.",
+            "name": "Clarão do Reflexo Relâmpago"
+        },
+        "10": {
+            "2": "Bônus de Cura +10%",
+            "5": "Curar um Ressonante do time aumenta o ATK de todos os Ressonantes do time em 10% por 30s. Efeitos de mesmo nome não acumulam. Enquanto o efeito estiver ativo, se o Ressonante ganhar Uníssono ou ativar a Resposta de Uníssono, o ATK dele aumenta mais 15%.",
+            "name": "Flor do Desejo Matizado"
+        },
+        "11": {
+            "2": "Criogênico DMG +10%.",
+            "5": "Criogênico DMG +10% após usar ATQ Básico ou ATQ Pesado. Este efeito acumula até 3 vezes, e cada acúmulo dura 15s.",
+            "name": "Geada Congelante"
+        },
+        "12": {
+            "2": "Dano de Habilidade de Ressonância +12%",
+            "5": "Usar a Habilidade de Ressonância concede 22,5% de Bônus de Dano Criogênico por 15s, e usar a Liberação de Ressonância aumenta o Dano de Habilidade de Ressonância em 18% por 5s. Este efeito acumula até 2 vezes.",
+            "name": "Resolução Gélida"
+        },
+        "13": {
+            "2": "Pneumático DMG +10%.",
+            "5": "Infligir Erosão Pneumática nos inimigos aumenta o Pneumático DMG de todos os Ressonantes do time em 15%, e o do Ressonante que ativou o efeito em mais 15%, por 20s.",
+            "name": "Rajadas Celestiais"
+        },
+        "14": {
+            "2": "Bônus de Cura +10%",
+            "5": "Ao curar um Ressonante do time, cada 1% de Acúmulo de Dissonância concede 0,2% de ATK a todos os Ressonantes do time por 4s, até 25%. Efeitos de mesmo nome não acumulam.",
+            "name": "Halo da Radiância Estelar"
+        },
+        "15": {
+            "2": "Aniquilante DMG +10%.",
+            "5": "Aniquilante DMG +7,5% após usar ATQ Básico ou ATQ Pesado. Este efeito acumula até 4 vezes, e cada acúmulo dura 15s.",
+            "name": "Eclipse Aniquilante"
+        },
+        "16": {
+            "2": "Pneumático DMG +10%",
+            "5": "Infligir Tensão de Sintonia - Oscilação aumenta o Dano Crít. em 20% e o Bônus de Dano Pneumático em 20% por 15s.",
+            "name": "Coração da Pureza Imaculada"
+        },
+        "17": {
+            "2": "Voltaico DMG +10%",
+            "5": "Infligir Clarão Voltaico no alvo, ganhar Uníssono ou ativar a Resposta de Uníssono aumenta a Taxa Crít. do Ressonante em 15% e concede 22,5% de Voltaico DMG por 30s.",
+            "name": "Coração da Vigia Jurada"
+        },
+        "18": {
+            "2": "HP +10%",
+            "5": "Ao ganhar um Escudo, ganha 5% de Taxa Crít. por 5s, até 4 acúmulos. Este efeito pode ser ativado a cada 0,5s. Com o máximo de acúmulos, ganha 15% de Bônus de Dano Térmico.",
+            "name": "Lanterna da Travessia Noturna"
+        },
+        "19": {
+            "3": "Usar a Echo Skill concede 30% de Bônus de Dano de ATQ Pesado a quem a usou por 4s. Além disso, todos os Ressonantes do time ganham 4% de Bônus de Dano de Echo Skill por 30s, acumulando até 4 vezes. Echos de mesmo nome só ativam este efeito uma vez. O registro dos Echos que ativaram o efeito é apagado junto com ele. Com 4 acúmulos, usar a Echo Skill de novo renova a duração do efeito.",
+            "name": "Lei da Harmonia"
+        },
+        "20": {
+            "2": "ATK +10%.",
+            "5": "Enquanto estiver em campo, o ATK aumenta 5% a cada 1,5s. Este efeito acumula até 4 vezes. Dano do Outro +60%.",
+            "name": "Pós-Melodia"
+        },
+        "21": {
+            "2": "Aniquilante DMG +10%.",
+            "5": "Ao usar o Outro, causa 480% de Aniquilante DMG adicional aos inimigos próximos e concede ao Ressonante que entra 15% de Bônus de Dano Aniquilante por 15s.",
+            "name": "Véu da Meia-noite"
+        },
+        "22": {
+            "2": "Térmico DMG +10%.",
+            "5": "Térmico DMG +30% por 15s após usar a Habilidade de Ressonância.",
+            "name": "Fenda Fundente"
+        },
+        "23": {
+            "2": "Regen. de Energia +10%.",
+            "5": "Após usar o Outro, aumenta o ATK do próximo Ressonante em 22,5% por 15s.",
+            "name": "Nuvens Enluaradas"
+        },
+        "24": {
+            "2": "Fotônico DMG +10%",
+            "5": "Usar o Outro aumenta em 15% o ATK do Ressonante que entra usando a Intro. Cada ponto de Bônus de Ruptura de Sintonia desse Ressonante aumenta o ATK dele em mais 0,3%, até 15%. Este efeito dura 15s, ou até o Ressonante sair de campo.",
+            "name": "Pacto do Salto Neonluz"
+        },
+        "25": {
+            "2": "ATK +10%",
+            "5": "Infligir Rompimento de Sintonia - Oscilação ou Tensão de Sintonia - Oscilação nos inimigos aumenta o Bônus de Ruptura de Sintonia dos Ressonantes do time em 20 por 30s. Efeitos de mesmo nome não acumulam.",
+            "name": "Carretel de Memórias Fragmentadas"
+        },
+        "26": {
+            "2": "Bônus de Cura +10%.",
+            "5": "Aumenta o ATK de todos os membros do time em 15% por 30s ao curar aliados.",
+            "name": "Brilho Rejuvenescedor"
+        },
+        "27": {
+            "2": "Fotônico DMG +10%",
+            "5": "Causar Dano de ATQ Básico aumenta o Fotônico DMG em 10% por 5s, acumulando até 3 vezes. Com 3 acúmulos, usar a Liberação de Ressonância concede 40% de Bônus de Dano de ATQ Básico.",
+            "name": "Rito da Revelação Dourada"
+        },
+        "28": {
+            "1": "Infligir Hack - Oscilação no alvo concede 35% de Dano de ATQ Básico e Dano de ATQ Pesado por 15s.",
+            "name": "Sombra dos Sonhos Despedaçados"
+        },
+        "29": {
+            "2": "Pneumático DMG +10%.",
+            "5": "Pneumático DMG +30% por 15s após usar a Intro.",
+            "name": "Lufada da Serra"
+        },
+        "30": {
+            "2": "Regen. de Energia +10%",
+            "5": "Ao infligir Ruína Aniquilante, ganha a Pena de Xuanling, que concede ao Ressonante 20% de Taxa Crít. e 25% de Bônus de Dano de ATQ Pesado por 15s.\nAo infligir Esfoladura Criogênica, ganha a Pena de Chongming, que concede aos Ressonantes do time 0,1% de ATK para cada 1% de Regen. de Energia do Ressonante, até 25%, por 10s.",
+            "name": "Cântico das Plumas Cadentes"
+        },
+        "31": {
+            "2": "Pneumático DMG +10%",
+            "5": "Causar Dano de Echo Skill aos inimigos aumenta a Taxa Crít. da Echo Skill do Ressonante em 20% e concede 15% de Bônus de Dano Pneumático por 5s.",
+            "name": "Som do Nome Verdadeiro"
+        },
+        "32": {
+            "3": "Infligir Ruína Aniquilante aumenta o ATK do Ressonante em 20% e concede 30% de Bônus de Dano de Liberação de Ressonância por 5s.",
+            "name": "Fio do Destino Rompido"
+        },
+        "33": {
+            "2": "Regen. de Energia +10%.",
+            "5": "Aumenta o ATK do Ressonante em 15%. Ao chegar a 250% de Regen. de Energia, todo o Dano de Atributo do Ressonante aumenta em 30%.",
+            "name": "Coragem Quebra-Maré"
+        },
+        "34": {
+            "2": "Térmico DMG +10%",
+            "5": "Infligir Estouro Térmico ou Rompimento de Sintonia - Oscilação aumenta a Taxa Crít. do Ressonante em 20% e concede 20% de Bônus de Dano Térmico por 8s.",
+            "name": "Estrela Desbravadora"
+        },
+        "35": {
+            "2": "Voltaico DMG +10%.",
+            "5": "Voltaico DMG +15% após usar ATQ Pesado ou Habilidade de Ressonância. Este efeito acumula até 2 vezes, e cada acúmulo dura 15s.",
+            "name": "Trovão do Limbo"
+        },
+        "36": {
+            "2": "Pneumático DMG +10%.",
+            "5": "Acertar um alvo com Erosão Pneumática aumenta a Taxa Crít. em 10% e concede 30% de Bônus de Dano Pneumático por 10s.",
+            "name": "Barlavento Peregrino"
+        },
+        "37": {
+            "2": "Criogênico DMG +10%",
+            "5": "Infligir Esfoladura Criogênica nos inimigos aumenta o Criogênico DMG causado em 10% por 15s. O Ressonante ganha o efeito Nevada por 15s, que pode ser ativado a cada 25s.\nEfeito Nevada:\n- Causar Dano de Liberação de Ressonância remove a Nevada e aumenta a Taxa Crít. em 25% por 6s. Enquanto o efeito estiver ativo, causar Dano de Liberação de Ressonância aumenta a duração em 4s, uma vez a cada 0,5s, até 6 vezes.\n- Usar o Outro remove a Nevada e concede 25% de Bônus de Dano Criogênico ao Ressonante que entra por 15s.\nQuando a Nevada é removida, só um dos efeitos acima pode ser ativado.",
+            "name": "Desejos da Nevada Silenciosa"
+        },
+        "effects": {
+            "xuanlingFeather": "Pena de Xuanling",
+            "chongmingFeather": "Pena de Chongming",
+            "snowfall": "Nevada"
+        },
+        "suffix": {
+            "heavy": "ATQ Pesado",
+            "echo": "Echo",
+            "unison": "Uníssono",
+            "self": "próprio"
+        }
     }
 }

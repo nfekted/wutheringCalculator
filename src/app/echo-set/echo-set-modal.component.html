@@ -30,7 +30,7 @@
             <p class="mb-2 mt-3 text-xs font-bold uppercase text-mute">{{ group.title | transloco }}</p>
             <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               @for (sonata of group.sonatas; track sonata.id) {
-                <button type="button" class="ui-btn ui-btn-secondary justify-start gap-2" (click)="pickSonata(sonata.id)"><img [src]="'assets/img/sonatas/' + sonata.id + '.webp'" alt="" class="h-6 w-6 shrink-0" (error)="$any($event.target).hidden = true" />{{ sonata.name }}</button>
+                <button type="button" class="ui-btn ui-btn-secondary justify-start gap-2" (click)="pickSonata(sonata.id)"><img [src]="'assets/img/sonatas/' + sonata.id + '.webp'" alt="" class="h-6 w-6 shrink-0" (error)="$any($event.target).hidden = true" />{{ 'sonatas.' + sonata.id + '.name' | transloco }}</button>
               }
             </div>
           }
@@ -79,7 +79,7 @@
 
           @if (slot && getEcho(slot.echo); as echo) {
             <p class="mt-1 flex items-center gap-2 font-bold text-ink"><img [src]="'assets/img/echos/' + echo.id + '.webp'" alt="" class="h-10 w-10 shrink-0" (error)="$any($event.target).hidden = true" />{{ echo.name }}</p>
-            <p class="flex items-center gap-1 text-xs text-mute">{{ 'char.echoSet.cost' | transloco: { cost: echo.cost } }} · <img [src]="'assets/img/sonatas/' + slot.sonata + '.webp'" alt="" class="h-4 w-4 shrink-0" (error)="$any($event.target).hidden = true" />{{ getSonata(slot.sonata)?.name }}</p>
+            <p class="flex items-center gap-1 text-xs text-mute">{{ 'char.echoSet.cost' | transloco: { cost: echo.cost } }} · <img [src]="'assets/img/sonatas/' + slot.sonata + '.webp'" alt="" class="h-4 w-4 shrink-0" (error)="$any($event.target).hidden = true" />{{ 'sonatas.' + slot.sonata + '.name' | transloco }}</p>
             <ul class="mt-2 space-y-0.5 text-sm">
               @if (mainValue(slot); as main) {
                 <li class="text-ink">{{ mark(main, echo.cost) }}{{ label(main) }} <span class="tabular-nums">{{ main.value }}</span></li>
@@ -130,14 +130,14 @@
               <li>
                 <p class="flex items-center gap-2 text-sm font-bold text-ink">
                   <img [src]="'assets/img/sonatas/' + sonata.id + '.webp'" alt="" class="h-6 w-6 shrink-0" (error)="$any($event.target).hidden = true" />
-                  {{ sonata.name }}
+                  {{ 'sonatas.' + sonata.id + '.name' | transloco }}
                   <span class="font-normal tabular-nums text-mute">{{ 'char.echoSet.pieces' | transloco: { n: sonata.pieces } }}</span>
                 </p>
                 <ul class="mt-1 space-y-1 text-xs leading-relaxed">
                   @for (bonus of sonata.bonuses; track $index) {
                     <li [class.text-body]="bonus.state !== 'locked'" [class.text-mute]="bonus.state === 'locked'" [class.opacity-60]="bonus.state === 'locked'">
                       <span class="font-bold" [class.text-ink]="bonus.state === 'counted' || bonus.state === 'rotation'">{{ bonus.state === 'counted' ? '✓ ' : bonus.state === 'rotation' ? '↻ ' : '' }}{{ bonus.pieces }}pc:</span>
-                      {{ bonus.text }}
+                      {{ 'sonatas.' + sonata.id + '.' + bonus.pieces | transloco }}
                     </li>
                   }
                 </ul>

@@ -6,7 +6,7 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Stats } from '../core/damage-engine';
 import { StatModifier, echoModifier, mainSlotModifier } from '../core/stat-engine';
 import { EchoAttribute, EchoData, EchoSlot } from '../data/echos/echo-data.model';
-import { ECHOS, getEcho, getSonata } from '../data/echos';
+import { ECHOS, getEcho } from '../data/echos';
 import { EchoEditorComponent } from '../echo-set/echo-editor.component';
 import { attributeLabel, isRecommended } from '../echo-set/echo-attribute';
 import { COSTS, MAX_COST, byRecommendation, costWithout, sonataGroups } from '../echo-set/echo-set-modal.component';
@@ -51,7 +51,6 @@ export class EchoComparatorModalComponent {
   character = signal(inject<Character>(DIALOG_DATA)).asReadonly();
 
   protected readonly getEcho = getEcho;
-  protected readonly getSonata = getSonata;
   protected readonly label = (attribute: EchoAttribute) => attributeLabel(attribute, this.transloco);
   protected readonly maxCost = MAX_COST;
   sonataGroups = sonataGroups(this.character().data.recommended);
