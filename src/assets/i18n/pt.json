@@ -283,5 +283,25 @@
             "unison": "Uníssono",
             "self": "próprio"
         }
+    },
+    "names": {
+        "Glacio Bite": "Mordida Criogênica",
+        "Snow Rust": "Ferrugem Nevada",
+        "Heart of Thunder": "Coração do Trovão",
+        "Montage": "Montagem",
+        "Film Roll": "Rolo de filme",
+        "Silent Prayer": "Oração Silenciosa",
+        "Ice Thorn": "Espinho de Gelo",
+        "Ice Prism": "Prisma de gelo",
+        "Glacier": "Geleira",
+        "Unbroken Vow": "Voto Intacto",
+        "Feathered Oath": "Juramento de Pluma",
+        "Fusion Trail": "Rastro de Fusão",
+        "Mandate of Divinity": "Mandato da Divindade",
+        "Blade of Howling Squall": "Lâmina da Ventania Uivante",
+        "Wind's Indelible Imprint": "Marca Indelével do Vento",
+        "Unseen Snare": "Visão do Desmoronamento",
+        "Windcalling Tune": "Melodia Chama-Vento",
+        "Unfinished Lies": "Mentiras Inacabadas"
     }
 }

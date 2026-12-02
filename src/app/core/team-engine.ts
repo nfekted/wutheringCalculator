@@ -2,7 +2,7 @@ import { Amplification, Stats, noAmplification } from './damage-engine';
 import { CoordinatedAttack, Hit, HitKey, HitKind, OutroBuff, RotationStep, StatBuff, TeamField, CharacterStatus, StatusMax } from '../data/character-data.model';
 import { Character } from '../shared/models/character.model';
 import { NEGATIVE_STATUS, NegativeStatus, defFactor, overflowName, statusHit, statusName, statusTick } from './negative-status';
-import { gameText } from './game-text';
+import { dataName, gameText } from './game-text';
 import { GearOutro, SonataTrigger } from '../data/echos/echo-data.model';
 import { SONATAS } from '../data/echos';
 import { weaponOutro, weaponTriggers } from '../data/weapons';
@@ -436,7 +436,7 @@ function simulate(segments: Segment[], memberCount: number, statuses = false): T
         .map(a => ({ status: s.status, amplification: a.outro!.value, intervalRate: 1, points: a.points, label: a.label }));
       const bite = bites.get(s.status);
       const level = bite && bite.owner === character ? bite.bite.levels.amplification[bite.level - 1] ?? 0 : 0;
-      const levels = level ? [{ status: s.status, amplification: level, intervalRate: 1, points: Infinity, label: `${bite!.owner.name}: ${bite!.bite.levels.name} (+${level}%)` }] : [];
+      const levels = level ? [{ status: s.status, amplification: level, intervalRate: 1, points: Infinity, label: `${bite!.owner.name}: ${nameText(bite!.bite.levels.name)} (+${level}%)` }] : [];
       return [...statusBoosts.filter(b => b.status === s.status), ...outro, ...levels];
     };
     // Stacks of a Negative Status a member applies: up to the max (the others to its overflow), and the duration starts over
@@ -459,12 +459,12 @@ function simulate(segments: Segment[], memberCount: number, statuses = false): T
       if (bite) {
         // Each stack applied: 1 hit with the max stacks; and the extra hit of its level when its member applies it
         onTarget.push(added);
-        for (let n = 0; n < stacks; n++) tickRow({ ...added, stacks: maxOf(rule.status) }, rotation, boostsOf(added), bite.bite.name);
+        for (let n = 0; n < stacks; n++) tickRow({ ...added, stacks: maxOf(rule.status) }, rotation, boostsOf(added), nameText(bite.bite.name));
         const extra = bite.bite.levels.extra;
         if (who === bite.owner && bite.level >= extra.level) {
           const base = statusHit(extra.multiplier);
           const boosts = boostsOf(added);
-          pushRow({ rotation, slot: whoSlot, step: added.step, name: `${bite.bite.name} (${bite.bite.levels.name})`, buffs: boosts.map(b => b.label), damage: true, base,
+          pushRow({ rotation, slot: whoSlot, step: added.step, name: `${nameText(bite.bite.name)} (${nameText(bite.bite.levels.name)})`, buffs: boosts.map(b => b.label), damage: true, base,
             buffed: base * (1 + boosts.reduce((sum, b) => sum + b.amplification, 0) / 100), auto: true });
         }
         // Frostbind: the hit takes stacks when the target has that many
@@ -543,14 +543,14 @@ function simulate(segments: Segment[], memberCount: number, statuses = false): T
       // Extra damage of the Echos and Sonatas on the Outro
       for (const hit of gear.flatMap(g => g.hits ?? [])) {
         const value = character.extraHit(hit);
-        pushRow({ rotation, slot, step: { section: 'outro', index: 0 }, name: sonataText(hit.name), buffs: [], damage: true, base: value, buffed: value, auto: true });
+        pushRow({ rotation, slot, step: { section: 'outro', index: 0 }, name: nameText(hit.name), buffs: [], damage: true, base: value, buffed: value, auto: true });
       }
       [...character.data.outro.statBuffs ?? [], ...gear.flatMap(g => g.statBuffs ?? [])].forEach(buff => {
         if (buff.target !== 'incoming') give(character, slot, buff);
         else if (incoming !== undefined) give(character, slot, buff, incoming);
       });
       for (const boost of gear.flatMap(g => g.statusAmplification ?? [])) {
-        const label = `${character.name}: ${boost.name} (${statusName(boost.status)} +${boost.value}%)`;
+        const label = `${character.name}: ${nameText(boost.name)} (${statusName(boost.status)} +${boost.value}%)`;
         statusBoosts = [...statusBoosts.filter(b => b.label !== label), { status: boost.status, amplification: boost.value, intervalRate: 1, points: boost.duration, label }];
       }
       for (const rule of statuses ? rulesOf(character) : []) {
@@ -560,7 +560,7 @@ function simulate(segments: Segment[], memberCount: number, statuses = false): T
         }
         const boost = rule.outroBoost;
         if (boost) {
-          const label = `${character.name}: ${boost.name} (+${boost.amplification}%)`;
+          const label = `${character.name}: ${nameText(boost.name)} (+${boost.amplification}%)`;
           statusBoosts = [...statusBoosts.filter(b => b.label !== label), { status: rule.status, amplification: boost.amplification, intervalRate: boost.intervalRate, points: boost.duration, label }];
         }
       }
@@ -598,7 +598,7 @@ function simulate(segments: Segment[], memberCount: number, statuses = false): T
     steps.forEach((step, position) => {
       const key = stepKey(step);
       const stateBuffs = context.states.flatMap(s => (states[s].buffs ?? []).map(buff => scaled(character, buff))
-        .filter(buff => buff.value).map(buff => ({ buff, label: `${states[s].name}: ${statLabel(buff)}` })));
+        .filter(buff => buff.value).map(buff => ({ buff, label: `${nameText(states[s].name)}: ${statLabel(buff)}` })));
       const hit = character.stepHit(step);
       const kind = character.mode > 0 && hit?.altKind ? hit.altKind : hit?.kind;
 
@@ -722,7 +722,7 @@ function simulate(segments: Segment[], memberCount: number, statuses = false): T
         }
         const boost = trigger.statusAmplification;
         if (boost) {
-          const label = `${character.name}: ${boost.name} (${statusName(boost.status)} +${boost.value}%)`;
+          const label = `${character.name}: ${nameText(boost.name)} (${statusName(boost.status)} +${boost.value}%)`;
           statusBoosts = [...statusBoosts.filter(b => b.label !== label), { status: boost.status, amplification: boost.value, intervalRate: 1, points: boost.duration, label }];
         }
       }
@@ -740,7 +740,7 @@ function simulate(segments: Segment[], memberCount: number, statuses = false): T
         const name = trailRules.get(rule.status)?.name;
         const s: ActiveStatus = { status: rule.status, stacks: maxOf(rule.status), points: 0, since: 0, character, slot, step };
         tickRow(s, rotation, statusBoosts.filter(b => b.status === rule.status), undefined,
-          { label: (trail && name ? ` + ${name} (${trail})` : '') + (inState ? ` +${inState}%` : ''), value: trail * burst.perTrail + inState });
+          { label: (trail && name ? ` + ${nameText(name)} (${trail})` : '') + (inState ? ` +${inState}%` : ''), value: trail * burst.perTrail + inState });
         if (!keepsTrail.delete(slot)) trails.delete(rule.status);
       }
       // A hit that detonates the status: 1 tick at once, and 1 stack less; a hit that consumes it: the status is gone
@@ -757,7 +757,7 @@ function simulate(segments: Segment[], memberCount: number, statuses = false): T
         for (const burst of [rule.burst, ...rule.bursts ?? []]) if (burst?.hits.includes(key)) {
           // The overflow (Electro Rage) is what the stacks of the burst come from
           tickRow({ ...s, overflow: 0, character, slot, step }, rotation, statusBoosts.filter(b => b.status === rule.status), undefined,
-            { label: ` × ${burst.name} (${burst.multiplier})`, value: (burst.multiplier - 1) * 100 });
+            { label: ` × ${nameText(burst.name)} (${burst.multiplier})`, value: (burst.multiplier - 1) * 100 });
         }
       }
       for (const rule of statuses ? rulesOf(character) : []) {
@@ -800,7 +800,7 @@ function simulate(segments: Segment[], memberCount: number, statuses = false): T
       if (!rule || (rule.state !== undefined && context.states.includes(rule.state) !== (rule.inState ?? true))) return;
       const times = Math.min(rule.max, Math.floor((context.counters[c] ?? 0) / rule.per));
       const stateBuffs = context.states.flatMap(s => (states[s].buffs ?? []).map(buff => scaled(character, buff))
-        .filter(buff => buff.value).map(buff => ({ buff, label: `${states[s].name}: ${statLabel(buff)}` })));
+        .filter(buff => buff.value).map(buff => ({ buff, label: `${nameText(states[s].name)}: ${statLabel(buff)}` })));
       for (let n = 0; n < times; n++) autoRow(character, slot, rule.hit, stateBuffs);
     });
 
@@ -926,7 +926,7 @@ function outroLabel(buff: OutroBuff): string {
 }
 
 function statLabel(buff: StatBuff): string {
-  const name = sonataText(buff.name);
+  const name = nameText(buff.name);
   if (buff.stat === 'flatAtk') return `${name} (ATK +${buff.value})`;
   const stat = gameText(`game.stat.${buff.stat}`);
   return `${name} (${stat} +${buff.value}%)`;
@@ -935,11 +935,11 @@ function statLabel(buff: StatBuff): string {
 /** Effects of the Sonatas with their own name, by i18n key (`sonatas.effects`) */
 const SONATA_EFFECTS: Record<string, string> = { "Xuanling's Feather": 'xuanlingFeather', "Chongming's Feather": 'chongmingFeather', Snowfall: 'snowfall' };
 
-/** A Sonata buff or hit name (with an optional suffix such as "(Heavy)") in the app language; any other name as it is */
-function sonataText(name: string): string {
+/** A buff, status or hit name in the app language: a Sonata one (with an optional suffix such as "(Heavy)") or one of `names` (see `dataName`) */
+function nameText(name: string): string {
   const [, base, suffix] = name.match(/^(.*?)(?: \((Heavy|Echo|Unison|self)\))?$/)!;
   const sonata = SONATAS.find(s => s.name === base);
   const key = sonata ? `sonatas.${sonata.id}.name` : SONATA_EFFECTS[base] && `sonatas.effects.${SONATA_EFFECTS[base]}`;
-  if (!key) return name;
+  if (!key) return dataName(name);
   return suffix ? `${gameText(key)} (${gameText(`sonatas.suffix.${suffix.toLowerCase()}`)})` : gameText(key);
 }
