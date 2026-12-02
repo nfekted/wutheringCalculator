@@ -10,6 +10,17 @@
     "atk": 437,
     "def": 1209
   },
+  "forteStats": [
+    {
+      "stat": "dmg",
+      "value": 12
+    },
+    {
+      "stat": "elementalBonus",
+      "element": "glacio",
+      "value": 12
+    }
+  ],
   "lastUpdate": "2026-10-22T10:02:12.427Z",
   "hasHealing": false,
   "healsAllies": false,

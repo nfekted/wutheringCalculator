@@ -10,6 +10,17 @@
     "atk": 262,
     "def": 1075
   },
+  "forteStats": [
+    {
+      "stat": "dmg",
+      "value": 12
+    },
+    {
+      "stat": "elementalBonus",
+      "element": "aero",
+      "value": 12
+    }
+  ],
   "lastUpdate": "2026-10-27T01:35:04.462Z",
   "hasHealing": false,
   "healsAllies": false,

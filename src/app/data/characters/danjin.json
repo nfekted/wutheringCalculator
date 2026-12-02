@@ -10,6 +10,17 @@
     "atk": 262,
     "def": 1148
   },
+  "forteStats": [
+    {
+      "stat": "dmg",
+      "value": 12
+    },
+    {
+      "stat": "elementalBonus",
+      "element": "havoc",
+      "value": 12
+    }
+  ],
   "lastUpdate": "2026-10-25T00:45:19.832Z",
   "hasHealing": false,
   "healsAllies": false,

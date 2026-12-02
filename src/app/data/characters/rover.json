@@ -10,6 +10,17 @@
     "atk": 375,
     "def": 1368
   },
+  "forteStats": [
+    {
+      "stat": "dmg",
+      "value": 12
+    },
+    {
+      "stat": "elementalBonus",
+      "element": "spectro",
+      "value": 12
+    }
+  ],
   "lastUpdate": "2026-10-25T12:50:48.965Z",
   "hasHealing": false,
   "healsAllies": false,

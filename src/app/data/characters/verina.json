@@ -10,6 +10,16 @@
     "atk": 337,
     "def": 1099
   },
+  "forteStats": [
+    {
+      "stat": "dmg",
+      "value": 12
+    },
+    {
+      "stat": "healingBonus",
+      "value": 12
+    }
+  ],
   "lastUpdate": "2026-10-25T12:56:42.707Z",
   "hasHealing": true,
   "healsAllies": true,

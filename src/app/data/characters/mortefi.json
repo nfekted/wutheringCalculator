@@ -10,6 +10,17 @@
     "atk": 250,
     "def": 1136
   },
+  "forteStats": [
+    {
+      "stat": "dmg",
+      "value": 12
+    },
+    {
+      "stat": "elementalBonus",
+      "element": "fusion",
+      "value": 12
+    }
+  ],
   "lastUpdate": "2026-10-25T14:20:21.659Z",
   "hasHealing": false,
   "healsAllies": false,
