@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Theme } from '../shared/models/settings.model';
 import { SettingsService } from '../shared/services/settings.service';
@@ -39,6 +39,24 @@ import { ConfirmService } from '../shared/ui/confirm.service';
         </div>
       </fieldset>
 
+      <fieldset class="mt-6">
+        <legend class="mb-2 text-sm font-medium text-ink">{{ 'settings.backup' | transloco }}</legend>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" class="ui-btn" (click)="exportData()">
+            <span class="material-symbols-outlined" aria-hidden="true">download</span>
+            {{ 'settings.export' | transloco }}
+          </button>
+          <button type="button" class="ui-btn" (click)="file.click()">
+            <span class="material-symbols-outlined" aria-hidden="true">upload</span>
+            {{ 'settings.import' | transloco }}
+          </button>
+          <input #file type="file" accept=".json,application/json" class="hidden" (change)="importData(file)" />
+        </div>
+        @if (importError()) {
+          <p class="mt-2 text-xs text-danger" role="alert">{{ 'settings.importError' | transloco }}</p>
+        }
+      </fieldset>
+
       <div class="mt-8 border-t border-hairline pt-6">
         <button type="button" class="ui-btn ui-btn-danger" (click)="delete()">
           <span class="material-symbols-outlined" aria-hidden="true">delete</span>
@@ -59,6 +77,30 @@ export class SettingsDialogComponent {
     { code: 'pt', label: 'Português', flag: 'ptflag.png' }
   ];
   protected themes: Theme[] = ['light', 'dark'];
+
+  protected importError = signal(false);
+
+  protected async exportData() {
+    const blob = new Blob([JSON.stringify(await this.storage.exportAll(), null, 2)], { type: 'application/json' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `wuwa-calculator-${new Date().toISOString().slice(0, 10)}.json`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+  }
+
+  protected async importData(input: HTMLInputElement) {
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    this.importError.set(false);
+    if (!await this.confirmation.confirm(this.transloco.translate('settings.importConfirm'))) return;
+    try {
+      if (!await this.storage.importAll(JSON.parse(await file.text()))) this.importError.set(true);
+    } catch {
+      this.importError.set(true);
+    }
+  }
 
   protected async delete() {
     if (await this.confirmation.confirm(this.transloco.translate('settings.deleteConfirm'))) {

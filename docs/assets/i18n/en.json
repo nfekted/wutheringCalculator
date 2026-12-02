@@ -19,6 +19,11 @@
         "settings": "Settings",
         "deleteSettings": "Delete all saved data",
         "deleteConfirm": "Delete all saved data? This can't be undone",
+        "backup": "Backup",
+        "export": "Export data",
+        "import": "Import data",
+        "importConfirm": "Import this file? All saved data will be replaced by it",
+        "importError": "Invalid file. Nothing was changed",
         "theme": "Theme",
         "theme-light": "Light",
         "theme-dark": "Dark"

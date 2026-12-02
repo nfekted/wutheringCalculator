@@ -151,8 +151,9 @@ export class EchoSetModalComponent {
   }
 
   /**
-   * Sonatas of the Echo Set with their pieces; each bonus is 'counted' (in the attributes), 'notCounted' (enough pieces, but
-   * conditional, of another element or below the Energy Regen it asks for) or 'locked' (not enough pieces)
+   * Sonatas of the Echo Set with their pieces; each bonus is 'counted' (in the attributes), 'rotation' (conditional effect,
+   * applied in the rotation when triggered), 'notCounted' (enough pieces, but of another element, below the Energy Regen it
+   * asks for or not modeled) or 'locked' (not enough pieces)
    */
   protected sonatas() {
     const character = this.character();
@@ -161,7 +162,8 @@ export class EchoSetModalComponent {
       const bonuses = (sonata?.bonuses ?? []).map(bonus => ({
         ...bonus,
         state: bonus.pieces > pieces ? 'locked'
-          : bonus.stats?.some(stat => sonataStatApplies(stat, character.data.type, character.energyRegen)) ? 'counted' : 'notCounted',
+          : bonus.stats?.some(stat => sonataStatApplies(stat, character.data.type, character.energyRegen)) ? 'counted'
+          : bonus.triggers?.length ? 'rotation' : 'notCounted',
       }));
       return { id, name: sonata?.name ?? '', pieces, bonuses };
     });

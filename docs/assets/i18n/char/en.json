@@ -189,7 +189,7 @@
         "onlyInfo": "Shown only as information: not counted in the attributes.",
         "sonatas": "Sonatas",
         "pieces": "{{n}} piece(s)",
-        "sonataLegend": "✓ Counted in the attributes. Without ✓: not counted yet (conditional effect), of another element, or below the Energy Regen it asks for. Faded: not enough pieces. The same Echo in more than one slot counts as one piece."
+        "sonataLegend": "✓ Counted in the attributes. ↻ Conditional effect, applied in the rotation when triggered. No mark: of another element, below the Energy Regen it asks for, or not calculated. Faded: not enough pieces. The same Echo in more than one slot counts as one piece."
     },
     "weapon": {
         "title": "Weapon",

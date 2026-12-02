@@ -189,7 +189,7 @@
         "onlyInfo": "Apenas informativo, não considerado nos atributos.",
         "sonatas": "Sonatas",
         "pieces": "{{n}} peça(s)",
-        "sonataLegend": "✓ Contabilizado nos atributos. Sem ✓: ainda não contabilizado (efeito condicional), de outro elemento, ou abaixo do Regen. de Energia exigido. Apagado: peças insuficientes. O mesmo Echo em mais de um slot conta como uma peça."
+        "sonataLegend": "✓ Contabilizado nos atributos. ↻ Efeito condicional, aplicado na rotação quando ativado. Sem marca: de outro elemento, abaixo do Regen. de Energia exigido, ou não calculado. Apagado: peças insuficientes. O mesmo Echo em mais de um slot conta como uma peça."
     },
     "weapon": {
         "title": "Arma",

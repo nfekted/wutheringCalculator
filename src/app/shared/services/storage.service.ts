@@ -7,6 +7,16 @@ import { Team } from '../models/team.model';
 
 const DB_NAME = 'wuwa-calculator';
 const SETTINGS_KEY = 'app';
+const BACKUP_VERSION = 1;
+
+/** Exported file: everything saved in the browser */
+export interface Backup {
+  app: string;
+  version: number;
+  settings?: Settings;
+  characters: CharacterSave[];
+  teams: Team[];
+}
 
 interface WuwaDB extends DBSchema {
   settings: { key: string; value: Settings };
@@ -64,6 +74,33 @@ export class StorageService {
       await tx.store.put({ ...t, members: [...t.members] });
     }
     await tx.done;
+  }
+
+  /** All saved data (settings, characters, teams) as one backup object */
+  async exportAll(): Promise<Backup> {
+    const db = await this.open();
+    return {
+      app: DB_NAME,
+      version: BACKUP_VERSION,
+      settings: await db.get('settings', SETTINGS_KEY),
+      characters: await db.getAll('characters'),
+      teams: await db.getAll('teams')
+    };
+  }
+
+  /** Replaces all saved data with a backup and reloads the page; returns false (nothing changed) when it is not a valid backup */
+  async importAll(backup: unknown): Promise<boolean> {
+    const data = backup as Partial<Backup> | null;
+    if (data?.app !== DB_NAME || !Array.isArray(data.characters) || !Array.isArray(data.teams)) return false;
+    const db = await this.open();
+    const tx = db.transaction(['settings', 'characters', 'teams'], 'readwrite');
+    await Promise.all([tx.objectStore('characters').clear(), tx.objectStore('teams').clear()]);
+    if (data.settings) await tx.objectStore('settings').put(data.settings, SETTINGS_KEY);
+    for (const c of data.characters) await tx.objectStore('characters').put(c);
+    for (const t of data.teams) await tx.objectStore('teams').put(t);
+    await tx.done;
+    window.location.reload();
+    return true;
   }
 
   async clear(): Promise<void> {

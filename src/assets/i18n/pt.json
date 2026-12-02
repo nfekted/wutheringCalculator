@@ -19,6 +19,11 @@
         "settings": "Configurações",
         "deleteSettings": "Apagar todos dados",
         "deleteConfirm": "Apagar todos os dados? Essa ação não pode ser desfeita",
+        "backup": "Backup",
+        "export": "Exportar dados",
+        "import": "Importar dados",
+        "importConfirm": "Importar este arquivo? Todos os dados salvos serão substituídos por ele",
+        "importError": "Arquivo inválido. Nada foi alterado",
         "theme": "Tema",
         "theme-light": "Claro",
         "theme-dark": "Escuro"

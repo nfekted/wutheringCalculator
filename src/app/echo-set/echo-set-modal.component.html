@@ -136,7 +136,7 @@
                 <ul class="mt-1 space-y-1 text-xs leading-relaxed">
                   @for (bonus of sonata.bonuses; track $index) {
                     <li [class.text-body]="bonus.state !== 'locked'" [class.text-mute]="bonus.state === 'locked'" [class.opacity-60]="bonus.state === 'locked'">
-                      <span class="font-bold" [class.text-ink]="bonus.state === 'counted'">{{ bonus.state === 'counted' ? '✓ ' : '' }}{{ bonus.pieces }}pc:</span>
+                      <span class="font-bold" [class.text-ink]="bonus.state === 'counted' || bonus.state === 'rotation'">{{ bonus.state === 'counted' ? '✓ ' : bonus.state === 'rotation' ? '↻ ' : '' }}{{ bonus.pieces }}pc:</span>
                       {{ bonus.text }}
                     </li>
                   }
