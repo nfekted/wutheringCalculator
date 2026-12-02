@@ -103,6 +103,13 @@ export function chainModifier(data: CharacterData, chain: number): StatModifier 
   return modifier;
 }
 
+/** What the stat bonus nodes of the Forte tree add (always active) */
+export function forteModifier(data: CharacterData): StatModifier {
+  const modifier = emptyModifier();
+  for (const stat of data.forteStats ?? []) addAttribute(modifier, stat, stat.value);
+  return modifier;
+}
+
 export function sumModifiers(modifiers: StatModifier[]): StatModifier {
   const total = emptyModifier();
   for (const modifier of modifiers) {

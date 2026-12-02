@@ -1,0 +1,380 @@
+{
+  "app": "wuwa-calculator",
+  "version": 1,
+  "settings": {
+    "theme": "dark",
+    "coockie": true,
+    "language": "en"
+  },
+  "characters": [
+    {
+      "dmg": 1073,
+      "hp": 35331,
+      "def": 1249,
+      "cChance": 15.5,
+      "cDmg": 191.4,
+      "elementalBonus": 0,
+      "basicBonus": 18,
+      "heavyBonus": 15.8,
+      "skillBonus": 18,
+      "liberationBonus": 0,
+      "healingBonus": 36,
+      "echoBonus": 0,
+      "energyRegen": 262.64,
+      "mode": 0,
+      "rotationBuild": null,
+      "index": 0,
+      "icon": "lily",
+      "name": "Lily",
+      "levels": {
+        "basic": 10,
+        "skill": 10,
+        "liberation": 10,
+        "intro": 10,
+        "forte": 10
+      },
+      "chain": 0,
+      "echoSet": [
+        {
+          "echo": 183,
+          "sonata": 10,
+          "main": {
+            "stat": "energyRegen"
+          },
+          "subs": [
+            {
+              "stat": "cDmg",
+              "value": 13.8
+            },
+            {
+              "stat": "energyRegen",
+              "value": 8.4
+            },
+            {
+              "stat": "hp",
+              "flat": true,
+              "value": 430
+            },
+            {
+              "stat": "dmg",
+              "flat": true,
+              "value": 40
+            },
+            {
+              "stat": "def",
+              "flat": true,
+              "value": 60
+            }
+          ]
+        },
+        {
+          "echo": 164,
+          "sonata": 10,
+          "main": {
+            "stat": "healingBonus"
+          },
+          "subs": [
+            {
+              "stat": "hp",
+              "value": 7.9
+            },
+            {
+              "stat": "cChance",
+              "value": 10.5
+            },
+            {
+              "stat": "heavyBonus",
+              "value": 7.9
+            },
+            {
+              "stat": "basicBonus",
+              "value": 7.9
+            },
+            {
+              "stat": "def",
+              "flat": true,
+              "value": 50
+            }
+          ]
+        },
+        {
+          "echo": 187,
+          "sonata": 10,
+          "main": {
+            "stat": "energyRegen"
+          },
+          "subs": [
+            {
+              "stat": "energyRegen",
+              "value": 10
+            },
+            {
+              "stat": "cDmg",
+              "value": 13.8
+            },
+            {
+              "stat": "hp",
+              "value": 8.6
+            },
+            {
+              "stat": "skillBonus",
+              "value": 9.4
+            },
+            {
+              "stat": "dmg",
+              "value": 9.4
+            }
+          ]
+        },
+        {
+          "echo": 181,
+          "sonata": 10,
+          "main": {
+            "stat": "hp"
+          },
+          "subs": [
+            {
+              "stat": "cDmg",
+              "value": 13.8
+            },
+            {
+              "stat": "energyRegen",
+              "value": 9.2
+            },
+            {
+              "stat": "hp",
+              "value": 7.9
+            },
+            {
+              "stat": "basicBonus",
+              "value": 10.1
+            },
+            {
+              "stat": "def",
+              "flat": true,
+              "value": 40
+            }
+          ]
+        },
+        {
+          "echo": 175,
+          "sonata": 10,
+          "main": {
+            "stat": "hp"
+          },
+          "subs": [
+            {
+              "stat": "hp",
+              "flat": true,
+              "value": 360
+            },
+            {
+              "stat": "hp",
+              "value": 9.4
+            },
+            {
+              "stat": "energyRegen",
+              "value": 9.2
+            },
+            {
+              "stat": "skillBonus",
+              "value": 8.6
+            },
+            {
+              "stat": "heavyBonus",
+              "value": 7.9
+            }
+          ]
+        }
+      ],
+      "weapon": {
+        "id": "p13",
+        "rank": 5
+      }
+    },
+    {
+      "dmg": 2380,
+      "hp": 17826,
+      "def": 1162,
+      "cChance": 65.1,
+      "cDmg": 202.8,
+      "elementalBonus": 90,
+      "basicBonus": 15.8,
+      "heavyBonus": 10.1,
+      "skillBonus": 32.2,
+      "liberationBonus": 0,
+      "healingBonus": 0,
+      "echoBonus": 0,
+      "energyRegen": 120,
+      "mode": 0,
+      "rotationBuild": null,
+      "index": 1,
+      "icon": "suoming",
+      "name": "Suoming",
+      "levels": {
+        "basic": 10,
+        "skill": 10,
+        "liberation": 10,
+        "intro": 10,
+        "forte": 10
+      },
+      "chain": 0,
+      "echoSet": [
+        {
+          "echo": 182,
+          "sonata": 17,
+          "main": {
+            "stat": "cChance"
+          },
+          "subs": [
+            {
+              "stat": "energyRegen",
+              "value": 8.4
+            },
+            {
+              "stat": "hp",
+              "value": 10.1
+            },
+            {
+              "stat": "basicBonus",
+              "value": 7.9
+            },
+            {
+              "stat": "dmg",
+              "value": 10.9
+            },
+            {
+              "stat": "skillBonus",
+              "value": 7.9
+            }
+          ]
+        },
+        {
+          "echo": 183,
+          "sonata": 17,
+          "main": {
+            "stat": "elementalBonus",
+            "element": "electro"
+          },
+          "subs": [
+            {
+              "stat": "dmg",
+              "value": 6.4
+            },
+            {
+              "stat": "cChance",
+              "value": 6.3
+            },
+            {
+              "stat": "cDmg",
+              "value": 13.8
+            },
+            {
+              "stat": "skillBonus",
+              "value": 8.6
+            },
+            {
+              "stat": "dmg",
+              "flat": true,
+              "value": 40
+            }
+          ]
+        },
+        {
+          "echo": 184,
+          "sonata": 17,
+          "main": {
+            "stat": "elementalBonus",
+            "element": "electro"
+          },
+          "subs": [
+            {
+              "stat": "cDmg",
+              "value": 12.6
+            },
+            {
+              "stat": "dmg",
+              "value": 8.6
+            },
+            {
+              "stat": "def",
+              "flat": true,
+              "value": 50
+            },
+            {
+              "stat": "cChance",
+              "value": 7.5
+            },
+            {
+              "stat": "heavyBonus",
+              "value": 10.1
+            }
+          ]
+        },
+        {
+          "echo": 186,
+          "sonata": 17,
+          "main": {
+            "stat": "dmg"
+          },
+          "subs": [
+            {
+              "stat": "basicBonus",
+              "value": 7.9
+            },
+            {
+              "stat": "hp",
+              "value": 8.6
+            },
+            {
+              "stat": "cDmg",
+              "value": 13.8
+            },
+            {
+              "stat": "skillBonus",
+              "value": 8.6
+            },
+            {
+              "stat": "dmg",
+              "value": 8.6
+            }
+          ]
+        },
+        {
+          "echo": 169,
+          "sonata": 17,
+          "main": {
+            "stat": "dmg"
+          },
+          "subs": [
+            {
+              "stat": "energyRegen",
+              "value": 11.6
+            },
+            {
+              "stat": "cDmg",
+              "value": 12.6
+            },
+            {
+              "stat": "dmg",
+              "value": 7.1
+            },
+            {
+              "stat": "skillBonus",
+              "value": 7.1
+            },
+            {
+              "stat": "hp",
+              "value": 10.1
+            }
+          ]
+        }
+      ],
+      "weapon": {
+        "id": "s16",
+        "rank": 1
+      }
+    }
+  ],
+  "teams": []
+}

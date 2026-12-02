@@ -474,6 +474,8 @@ export interface CharacterData {
   weapon: string;
   /** HP, ATK and DEF at level 90, without weapon and Echos; 0 while unknown (DEF can really be 0) */
   base: { hp: number; atk: number; def: number };
+  /** Stat bonus nodes of the Forte tree, already summed (all 8 nodes), always active; added like the Echo attributes */
+  forteStats?: EchoMainValue[];
   lastUpdate: string;
   /** Has at least one healing skill */
   hasHealing: boolean;

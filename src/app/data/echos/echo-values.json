@@ -28,10 +28,10 @@
       "options": [
         { "stat": "hp", "value": 33 },
         { "stat": "dmg", "value": 33 },
-        { "stat": "def", "value": 41.5 },
+        { "stat": "def", "value": 41.8 },
         { "stat": "cChance", "value": 22 },
         { "stat": "cDmg", "value": 44 },
-        { "stat": "healingBonus", "value": 26 }
+        { "stat": "healingBonus", "value": 26.4 }
       ]
     }
   },

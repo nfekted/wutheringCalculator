@@ -3,7 +3,7 @@ import { CharacterData, Hit, RotationStep } from "../../data/character-data.mode
 import { EchoData, EchoSlot } from "../../data/echos/echo-data.model";
 import { getEcho } from "../../data/echos";
 import { chainData } from "../../core/resonance-chain";
-import { BaseStats, chainModifier, echoModifier, emptyModifier, finalStats, mainSlotModifier, sonataModifier, sumModifiers, weaponModifier } from "../../core/stat-engine";
+import { BaseStats, chainModifier, echoModifier, emptyModifier, finalStats, forteModifier, mainSlotModifier, sonataModifier, sumModifiers, weaponModifier } from "../../core/stat-engine";
 import { WeaponSlot } from "../../data/weapons/weapon-data.model";
 import { getWeapon } from "../../data/weapons";
 import { CharacterSave } from "./character-save.model";
@@ -115,7 +115,7 @@ export class Character implements Stats {
         if (!this.hasBase) return;
         const modifiers = [...this.echoSet.filter(slot => !!slot).map(slot => echoModifier(slot, this.data.type)),
             mainSlotModifier(this.echoSet[0], this.data.id, this.data.type), weaponModifier(this.weapon, this.data.type),
-            chainModifier(this.baseData, this.chain)];
+            chainModifier(this.baseData, this.chain), forteModifier(this.baseData)];
         const passive = emptyModifier();
         passive.add.energyRegen = this.data.passiveStats?.energyRegen ?? 0;
         const first = finalStats(this.baseStats, sumModifiers([...modifiers, passive, sonataModifier(this.echoSet, this.data.type)]), this);
