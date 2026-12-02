@@ -90,7 +90,8 @@
             "defIgnore": "DEF Ignorada",
             "hp": "HP",
             "healingBonus": "Bônus de Cura"
-        }
+        },
+        "leaveState": "Sai de {{name}}"
     },
     "sonatas": {
         "1": {

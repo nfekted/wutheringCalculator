@@ -616,7 +616,7 @@ function simulate(segments: Segment[], memberCount: number, statuses = false): T
       const value = valueOf(character, slot, step, present(), [...stateBuffs, ...boosts, ...fieldBuffs(), ...statusAmplification(character), ...(statuses ? stacksAmplification(character, key) : [])], crits, bonusAfter?.multiplier);
       pushRow({
         rotation, slot, step,
-        name: step.section === 'end' ? `Leave ${states[step.index]?.name ?? ''}` : hit?.name ?? character.mainEcho?.name ?? '—',
+        name: step.section === 'end' ? gameText('game.leaveState', { name: nameText(states[step.index]?.name ?? '') }) : hit?.name ?? character.mainEcho?.name ?? '—',
         buffs: step.section === 'end' ? [] : [...value.labels, ...(crits ? [`${crit!.name} (crit)`] : []), ...(bonusAfter ? [`${bonusAfter.name} (×${bonusAfter.multiplier})`] : [])],
         damage: value.type === 'damage',
         base: value.base,

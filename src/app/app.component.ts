@@ -20,6 +20,6 @@ export class AppComponent {
   constructor() {
     this.settings.init();
     const transloco = inject(TranslocoService);
-    setGameText(key => transloco.translate(key), key => transloco.getTranslation(transloco.getActiveLang())[key]);
+    setGameText((key, params) => transloco.translate(key, params), key => transloco.getTranslation(transloco.getActiveLang())[key]);
   }
 }
