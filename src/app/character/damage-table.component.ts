@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { DataNamePipe } from '../shared/ui/data-name.pipe';
 import { PartResult } from '../core/damage-engine';
 import { SectionKey } from '../data/character-data.model';
 import { Character } from '../shared/models/character.model';
@@ -8,7 +9,7 @@ import { Character } from '../shared/models/character.model';
 /** Damage (or healing) of every hit of one skill section. */
 @Component({
   selector: 'app-damage-table',
-  imports: [DecimalPipe, NgTemplateOutlet, TranslocoPipe],
+  imports: [DecimalPipe, NgTemplateOutlet, TranslocoPipe, DataNamePipe],
   changeDetection: ChangeDetectionStrategy.Eager,
   host: { class: 'block overflow-x-auto' },
   template: `
@@ -24,7 +25,7 @@ import { Character } from '../shared/models/character.model';
       <tbody>
         @for (hit of hits(); track $index; let i = $index) {
           <tr>
-            <th scope="row" class="font-medium text-ink">{{ hit.name }}</th>
+            <th scope="row" class="font-medium text-ink">{{ hit.name | dataName }}</th>
             <td [class.text-ink]="!isHeal(i) && !isShield(i)" [class.text-heal]="isHeal(i)" [class.text-shield]="isShield(i)">
               @for (line of lines(i); track $index) {
                 <div>

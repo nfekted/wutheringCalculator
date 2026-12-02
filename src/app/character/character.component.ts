@@ -13,6 +13,7 @@ import { getWeapon } from '../data/weapons';
 import { Character } from '../shared/models/character.model';
 import { ConfirmService } from '../shared/ui/confirm.service';
 import { DamageTableComponent } from './damage-table.component';
+import { DataNamePipe } from '../shared/ui/data-name.pipe';
 
 interface StatField {
   key: keyof Stats;
@@ -39,7 +40,7 @@ const STAT_FIELDS: StatField[] = [
     selector: 'app-character',
     templateUrl: './character.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [FormsModule, DatePipe, DecimalPipe, TranslocoPipe, DamageTableComponent],
+    imports: [FormsModule, DatePipe, DecimalPipe, TranslocoPipe, DamageTableComponent, DataNamePipe],
     providers: [provideTranslocoScope('char')]
 })
 export class CharacterComponent {

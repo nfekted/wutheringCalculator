@@ -5,9 +5,9 @@
     <select class="ui-input text-sm" [(ngModel)]="picked">
       <option value="">{{ 'char.rotationBuild.choose' | transloco }}</option>
       @for (group of groups(); track group.section) {
-        <optgroup [label]="('char.' + group.section | transloco) + ' · ' + group.name">
+        <optgroup [label]="('char.' + group.section | transloco) + ' · ' + (group.name | dataName)">
           @for (hit of group.hits; track hit.index) {
-            <option [value]="group.section + ':' + hit.index">{{ hit.name }}</option>
+            <option [value]="group.section + ':' + hit.index">{{ hit.name | dataName }}</option>
           }
         </optgroup>
       }

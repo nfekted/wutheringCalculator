@@ -6,6 +6,7 @@ import { HitKind, RotationStep } from '../data/character-data.model';
 import { Character } from '../shared/models/character.model';
 import { sectionSteps } from '../core/team-engine';
 import { dataName } from '../core/game-text';
+import { DataNamePipe } from '../shared/ui/data-name.pipe';
 import { PICKABLE, allowed, cleanSteps, contextAfter, keyStep, linkedBlock, middleContext, units } from '../core/rotation-rules';
 
 const KIND_COLORS: Partial<Record<HitKind, string>> = {
@@ -33,7 +34,7 @@ interface Row {
   selector: 'app-rotation-editor',
   templateUrl: './rotation-editor.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [FormsModule, DecimalPipe, TranslocoPipe]
+  imports: [FormsModule, DecimalPipe, TranslocoPipe, DataNamePipe]
 })
 export class RotationEditorComponent {
 
@@ -89,7 +90,7 @@ export class RotationEditorComponent {
     const kind = character.mode > 0 && hit?.altKind ? hit.altKind : hit?.kind;
     const { value, type } = character.rotationHit(step);
     // An Echo Skill step without a main Echo (or with one that only buffs) is kept, worth 0
-    const name = step.section === 'end' ? dataName(character.data.states?.[step.index]?.name ?? '—') : hit?.name ?? this.mainEcho()?.name ?? '—';
+    const name = step.section === 'end' ? dataName(character.data.states?.[step.index]?.name ?? '—') : (hit ? dataName(hit.name) : undefined) ?? this.mainEcho()?.name ?? '—';
     return { step, position, name, color: kind ? KIND_COLORS[kind] ?? '' : '', damage: type === 'damage', value };
   }
 

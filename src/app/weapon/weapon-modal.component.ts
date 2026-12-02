@@ -5,6 +5,7 @@ import { WEAPONS, getWeapon } from '../data/weapons';
 import { WeaponData, WeaponSlot } from '../data/weapons/weapon-data.model';
 import { Character } from '../shared/models/character.model';
 import { DialogPanelComponent } from '../shared/ui/dialog-panel.component';
+import { DataNamePipe } from '../shared/ui/data-name.pipe';
 import { attributeLabel } from '../echo-set/echo-attribute';
 
 /** Picks the weapon of the character (only of its weapon type) and its rank; every change is applied at once */
@@ -12,7 +13,7 @@ import { attributeLabel } from '../echo-set/echo-attribute';
   selector: 'app-weapon-modal',
   changeDetection: ChangeDetectionStrategy.Eager,
   host: { class: 'block w-[min(48rem,calc(100vw-2rem))]' },
-  imports: [TranslocoPipe, DialogPanelComponent],
+  imports: [TranslocoPipe, DialogPanelComponent, DataNamePipe],
   template: `
     <app-dialog-panel [title]="'char.weapon.title' | transloco" titleId="weapon-title">
       @if (!character().hasBase) {
@@ -24,7 +25,7 @@ import { attributeLabel } from '../echo-set/echo-attribute';
           <div class="flex items-start gap-3">
             <img [src]="'assets/img/weapons/' + weapon.id + '.webp'" alt="" class="h-16 w-16 shrink-0 rounded-sm bg-surface-2" (error)="$any($event.target).hidden = true" />
             <div class="min-w-0 flex-1">
-              <p class="font-bold text-ink">{{ weapon.name }}</p>
+              <p class="font-bold text-ink">{{ weapon.name | dataName }}</p>
               <p class="text-xs text-mute">ATK {{ weapon.atk }} · {{ label(weapon) }} {{ weapon.main.value }}</p>
               <div role="group" [attr.aria-label]="'char.weapon.rank' | transloco" class="mt-2 flex gap-1">
                 @for (rank of ranks; track rank) {
@@ -47,7 +48,7 @@ import { attributeLabel } from '../echo-set/echo-attribute';
           <button type="button" class="ui-btn ui-btn-secondary justify-start gap-2 text-left" [class.ring-1]="weapon.id === slot()?.id" (click)="pick(weapon)">
             <img [src]="'assets/img/weapons/' + weapon.id + '.webp'" alt="" class="h-8 w-8 shrink-0" (error)="$any($event.target).hidden = true" />
             <span class="min-w-0">
-              <span class="block truncate">{{ star(weapon) }}{{ weapon.name }}</span>
+              <span class="block truncate">{{ star(weapon) }}{{ weapon.name | dataName }}</span>
               <span class="block text-xs text-mute">ATK {{ weapon.atk }} · {{ label(weapon) }} {{ weapon.main.value }}</span>
             </span>
           </button>
