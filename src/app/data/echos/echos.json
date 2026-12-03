@@ -1457,7 +1457,7 @@
   },
   {
     "id": 42,
-    "name": "Young Roseshroom",
+    "name": "Baby Roseshroom",
     "cost": 1,
     "sonatas": [
       29,
@@ -1467,7 +1467,7 @@
       "text": "Summon a Baby Roseshroom that fires a laser, dealing 32.00%+64 Havoc DMG.",
       "hits": [
         {
-          "name": "Young Roseshroom",
+          "name": "Baby Roseshroom",
           "kind": "echo",
           "element": "havoc",
           "parts": [
