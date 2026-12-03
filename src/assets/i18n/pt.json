@@ -2191,6 +2191,16 @@
         "Soulfrayer": "Desfia-Alma",
         "Jade Nether Serpent": "Serpente de Jade do Inframundo",
         "Bloomburst Puppet": "Floro-Explosão",
-        "Skywatch Lancer": "Atirador Vigiacéu"
+        "Skywatch Lancer": "Atirador Vigiacéu",
+        "Tap": "Toque",
+        "Hold": "Segurar",
+        "Parry Stance": "Postura de Aparar",
+        "Counterattack": "Contra-ataque",
+        "Ground": "No chão",
+        "Mid-air": "No ar",
+        "Ranged": "À distância",
+        "Slam": "Impacto",
+        "Slam + Charge": "Impacto + Carga",
+        "Default": "Padrão"
     }
 }
