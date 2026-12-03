@@ -158,7 +158,7 @@
     },
     "echoSet": {
         "title": "Conjunto de Echo",
-        "info": "Registre até 5 Echos. O primeiro é o principal. Efeitos de Sonata e do slot principal ainda não são contabilizados.",
+        "info": "Registre até 5 Echos. O primeiro é o principal. Os bônus sempre ativos das Sonatas e do slot principal entram nos atributos; os que dependem de uma ação entram na rotação e nos times.",
         "totalCost": "Custo {{total}} / {{max}}",
         "noBase": "Os atributos base desse personagem ainda não estão informados. os Echos não irão afetar os atributos.",
         "locked": "Calculo baseado nos atributos base e Echos informados.",

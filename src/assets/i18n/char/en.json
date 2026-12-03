@@ -158,7 +158,7 @@
     },
     "echoSet": {
         "title": "Echo Set",
-        "info": "Register up to 5 Echos. The first slot is the main one. Only the always active Sonata bonuses are counted; conditional ones and main slot bonuses are not counted yet.",
+        "info": "Register up to 5 Echos. The first slot is the main one. The always active Sonata and main slot bonuses count in the attributes; the ones that depend on an action count in the Rotation build and teams.",
         "totalCost": "Cost {{total}} / {{max}}",
         "noBase": "The base attributes of this character are not known yet, so the Echos do not change the attributes.",
         "locked": "Calculated from the base attributes and the Echo Set.",
