@@ -443,7 +443,7 @@
       "stat": "energyRegen",
       "value": 51.84
     },
-    "text": "When Resonance Skill is cast, restores 8/10/12/14/16 Concerto Energy. This effect can be triggered 1/1/1/1/1 times every 20/20/20/20/20s"
+    "text": "When Resonance Skill is cast, restores 8/10/12/14/16 Concerto Energy. This effect can be triggered 1/1/1/1/1 times every 20/20/20/20/20s."
   },
   {
     "id": "r16",
@@ -486,7 +486,7 @@
       "stat": "cChance",
       "value": 24.3
     },
-    "text": "Grants 12%/15%/18%/21%/24% All-Attribute DMG Bonus. After the wielder inflicts Electro Flare or triggers Unison Response, Resonance Skill DMG is Amplified by 36%/45%/54%/63%/72% and ignores 10%/13.5%/17%/20.5%/24% of the target's Electro RES. While the wielder is the active Resonator, Electro Flare DMG taken by targets within a certain range is Amplified by 30%/37.5%/45%/52.5%/60% for 30/30/30/30/30s, triggered 1/1/1/1/1 time every 0.1/0.1/0.1/0.1/0.1s. Only the strongest effect of the same name applies.",
+    "text": "Grants 12%/15%/18%/21%/24% All-Attribute DMG Bonus. After the wielder inflicts Electro Flare or triggers Unison Response, Resonance Skill DMG is Amplified by 36%/45%/54%/63%/72% and ignores 10%/13.5%/17%/20.5%/24% of the target's Electro RES. While the wielder is the active Resonator, Electro Flare DMG taken by targets within a certain range is Amplified by 30%/37.5%/45%/52.5%/60% for 30/30/30/30/30s, triggered 1/1/1/1/1 times every 0.1/0.1/0.1/0.1/0.1s. Only the strongest effect of the same name applies.",
     "stats": [
       {
         "stat": "elementalBonus",
@@ -893,7 +893,7 @@
       "stat": "cDmg",
       "value": 72
     },
-    "text": "Increases ATK by 12%/15%/18%/21%/24%. Casting Echo Skill within 10/10/10/10/10s after casting Intro Skill or Basic Attacks grants 1/1/1/1/1 stack of Gentle Dream. Echoes with the same name can only trigger this effect once, stacking up to 2/2/2/2/2 times, lasting for 10/10/10/10/10s. When reaching 2 stacks, casting Echo Skill no longer resets the duration of this effect. This effect activates up to once per 10s. Switching to another Resonator ends this effect early.\nWith 1/1/1/1/1 stack Grants 40%/50%/60%/70%/80% Basic Attack DMG Bonus.\nWith 2/2/2/2/2 stack Ignores 12%/15%/18%/21%/24% of the target's Havoc RES.",
+    "text": "Increases ATK by 12%/15%/18%/21%/24%. Casting Echo Skill within 10/10/10/10/10s after casting Intro Skill or Basic Attacks grants 1/1/1/1/1 stacks of Gentle Dream. Echoes with the same name can only trigger this effect once, stacking up to 2/2/2/2/2 times, lasting for 10/10/10/10/10s. When reaching 2 stacks, casting Echo Skill no longer resets the duration of this effect. This effect activates up to once per 10s. Switching to another Resonator ends this effect early.\nWith 1/1/1/1/1 stacks: Grants 40%/50%/60%/70%/80% Basic Attack DMG Bonus.\nWith 2/2/2/2/2 stacks: Ignores 12%/15%/18%/21%/24% of the target's Havoc RES.",
     "stats": [
       {
         "stat": "dmg",
@@ -938,7 +938,7 @@
       "stat": "cChance",
       "value": 36
     },
-    "text": "Increase ATK by 12%/15%/18%/21%/24%. Dealing DMG to targets with Spectro Frazzle grants the wielder 14%/17.5%/21%/24.5%/28% Basic Attack DMG Bonus and 14%/17.5%/21%/24.5%/28% Heavy Attack DMG Bonus, stacking up to 3/3/3/3/3times for 6/6/6/6/6s. Casting Outro Skill Amplifies the Spectro Frazzle DMG on targets around the active Resonator by 30%/37.5%/45%/52.5%/60% for 30/30/30/30/30s. Effects of the same name cannot be stacked.",
+    "text": "Increase ATK by 12%/15%/18%/21%/24%. Dealing DMG to targets with Spectro Frazzle grants the wielder 14%/17.5%/21%/24.5%/28% Basic Attack DMG Bonus and 14%/17.5%/21%/24.5%/28% Heavy Attack DMG Bonus, stacking up to 3/3/3/3/3 times for 6/6/6/6/6s. Casting Outro Skill Amplifies the Spectro Frazzle DMG on targets around the active Resonator by 30%/37.5%/45%/52.5%/60% for 30/30/30/30/30s. Effects of the same name cannot be stacked.",
     "stats": [
       {
         "stat": "dmg",

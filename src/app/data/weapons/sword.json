@@ -778,7 +778,7 @@
       "stat": "energyRegen",
       "value": 38.88
     },
-    "text": "Increases ATK by 12%/15%/18%/21%/24%. Dealing damage to targets under Tune Strain - Interfered grants 24%/27%/30%/33%/36% Resonance Skill Bonus for 3/3/3/3/3s. Retriggering the effect resets its duration",
+    "text": "Increases ATK by 12%/15%/18%/21%/24%. Dealing damage to targets under Tune Strain - Interfered grants 24%/27%/30%/33%/36% Resonance Skill Bonus for 3/3/3/3/3s. Retriggering the effect resets its duration.",
     "stats": [
       {
         "stat": "dmg",
