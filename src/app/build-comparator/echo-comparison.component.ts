@@ -11,11 +11,11 @@ import { EchoEditorComponent } from '../echo-set/echo-editor.component';
 import { attributeLabel, isRecommended } from '../echo-set/echo-attribute';
 import { COSTS, MAX_COST, byRecommendation, costWithout, sonataGroups } from '../echo-set/echo-set-modal.component';
 import { Character } from '../shared/models/character.model';
-import { DialogPanelComponent } from '../shared/ui/dialog-panel.component';
 import { DataNamePipe } from '../shared/ui/data-name.pipe';
+import { BuildComparatorData } from './build-scenario';
 
 /** Attributes of the summary, in display order (names in `char.statRows`) */
-const STAT_ROWS: Array<{ key: keyof Stats; visible?: (c: Character) => boolean }> = [
+export const STAT_ROWS: Array<{ key: keyof Stats; visible?: (c: Character) => boolean }> = [
   { key: 'hp', visible: c => c.hpScale },
   { key: 'dmg' },
   { key: 'def', visible: c => c.defScale },
@@ -39,17 +39,17 @@ interface HitLine {
 }
 
 @Component({
-    selector: 'app-echo-comparator-modal',
-    templateUrl: './echo-comparator-modal.component.html',
+    selector: 'app-echo-comparison',
+    templateUrl: './echo-comparison.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
-    host: { class: 'block w-[min(90rem,calc(100vw-2rem))]' },
-    imports: [FormsModule, DecimalPipe, TranslocoPipe, DialogPanelComponent, EchoEditorComponent, DataNamePipe]
+    imports: [FormsModule, DecimalPipe, TranslocoPipe, EchoEditorComponent, DataNamePipe]
 })
-export class EchoComparatorModalComponent {
+/** Echo tab of the Build Comparator */
+export class EchoComparisonComponent {
 
   private transloco = inject(TranslocoService);
 
-  character = signal(inject<Character>(DIALOG_DATA)).asReadonly();
+  character = signal(inject<BuildComparatorData>(DIALOG_DATA).character).asReadonly();
 
   protected readonly getEcho = getEcho;
   protected readonly label = (attribute: EchoAttribute) => attributeLabel(attribute, this.transloco);

@@ -43,7 +43,7 @@
     @for (c of characters(); track c.index) {
       @if (c === selected()) {
         <div role="tabpanel" [id]="'panel-' + c.index" [attr.aria-labelledby]="'tab-' + c.index" class="pt-6">
-          <app-character [character]="c" (callbackDelete)="delete($event)" (changed)="save()" />
+          <app-character [character]="c" [characters]="characters()" [teams]="teams()" (callbackDelete)="delete($event)" (changed)="save()" />
         </div>
       }
     }

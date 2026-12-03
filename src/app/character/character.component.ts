@@ -5,12 +5,14 @@ import { FormsModule } from '@angular/forms';
 import { TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { SectionKey } from '../data/character-data.model';
 import { Levels, Stats } from '../core/damage-engine';
-import { EchoComparatorModalComponent } from '../echo-comparator/echo-comparator-modal.component';
+import { BuildComparatorModalComponent } from '../build-comparator/build-comparator-modal.component';
+import { BuildComparatorData } from '../build-comparator/build-scenario';
 import { EchoSetModalComponent } from '../echo-set/echo-set-modal.component';
 import { RotationBuilderModalComponent } from '../rotation-builder/rotation-builder-modal.component';
 import { WeaponModalComponent } from '../weapon/weapon-modal.component';
 import { getWeapon } from '../data/weapons';
 import { Character } from '../shared/models/character.model';
+import { Team } from '../shared/models/team.model';
 import { ConfirmService } from '../shared/ui/confirm.service';
 import { DamageTableComponent } from './damage-table.component';
 import { DataNamePipe } from '../shared/ui/data-name.pipe';
@@ -50,6 +52,9 @@ export class CharacterComponent {
   private confirmation = inject(ConfirmService);
 
   character = input.required<Character>();
+  /** Every character and team, for the team scenarios of the Build Comparator */
+  characters = input<Character[]>([]);
+  teams = input<Team[]>([]);
   callbackDelete = output<number>();
   changed = output<void>();
 
@@ -126,8 +131,9 @@ export class CharacterComponent {
     this.changed.emit();
   }
 
-  protected openEchoComparator() {
-    const ref = this.dialog.open(EchoComparatorModalComponent, { data: this.character(), backdropClass: 'app-backdrop', ariaLabelledBy: 'echo-title' });
+  protected openBuildComparator() {
+    const data: BuildComparatorData = { character: this.character(), characters: this.characters(), teams: this.teams() };
+    const ref = this.dialog.open(BuildComparatorModalComponent, { data, backdropClass: 'app-backdrop', ariaLabelledBy: 'build-title' });
     ref.closed.subscribe(() => this.changed.emit());
   }
 

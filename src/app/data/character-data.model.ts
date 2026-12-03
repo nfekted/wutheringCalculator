@@ -372,8 +372,9 @@ export interface ChainNode {
   /** Existing hits: `bonus` is added to the `bonus` of the hit, `buffs` to its buffs, `parts` to its parts; `multiplier` multiplies
    * its `multiplier` (e.g. "DMG multiplier +40%" is 1.4; it also covers the added parts); `statusMax` is set on the hit */
   hits?: Record<HitKey, { bonus?: number; buffs?: StatBuff[]; parts?: HitPart[]; multiplier?: number; statusMax?: StatusMax }>;
-  /** Hits added at the end of a section; a heal makes the character heal its allies */
-  newHits?: { section: SectionKey; hit: Hit }[];
+  /** Hits added at the end of a section; a heal makes the character heal its allies. A hit picked by hand can say where it goes in the
+   * rotation of the Chain Upgrade comparison: `replaces` that hit, or comes `after` it */
+  newHits?: { section: SectionKey; hit: Hit; replaces?: HitKey; after?: HitKey }[];
   /** Added to `passiveBuffs` */
   passiveBuffs?: StatBuff[];
   /** Added to `outro.statBuffs` */

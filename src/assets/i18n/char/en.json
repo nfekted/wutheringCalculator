@@ -205,7 +205,6 @@
         "counted": "Counted: the weapon ATK (in the base ATK), its second attribute and the always active part of the passive. Triggered parts are counted in the Rotation build and in teams; the others are not counted yet."
     },
     "echo": {
-        "echo": "Echo Comparator",
         "disclaimer": "All Echos are considered 5* and Level 25.",
         "recommended": "Recommended attributes for {{name}} is:",
         "attributes": "recommended attributes",
@@ -305,5 +304,41 @@
         "label": "View",
         "detailed": "Detailed",
         "total": "Total"
+    },
+    "build": {
+        "title": "Build Comparator",
+        "tabs": {
+            "echo": "Echo",
+            "weapon": "Weapon",
+            "chain": "Chain Upgrade"
+        },
+        "noBase": "The base attributes of {{name}} are not known yet, so this comparison is not available.",
+        "maxChain": "{{name}} is already at S6.",
+        "scenario": "Scenario",
+        "solo": "Solo rotation (Rotation build)",
+        "team": "Team: {{name}}",
+        "whereSolo": "in the rotation of <b>{{char}}</b>",
+        "whereTeam": "in the team <b>{{team}}</b>",
+        "better": "{{what}} gives <b>{{perc}}% more {{type}}</b> ({{value}} <b>VS</b> {{value2}}) {{where}}.",
+        "worse": "{{what}} gives <b>{{perc}}% less {{type}}</b> ({{value}} <b>VS</b> {{value2}}) {{where}}.",
+        "same": "{{what}} reaches the <b>same {{type}}</b> {{where}}.",
+        "summary": "Attributes of {{name}} before and after",
+        "members": "Total per member",
+        "member": "Member",
+        "hits": "Total per hit",
+        "weaponInfo": "Pick a weapon of the same type and its rank. The comparison plays the Rotation build (or the rotation of a saved team) with the current weapon and with the new one, with the buffs of each. If the new weapon is better, you can equip it.",
+        "currentWeapon": "Current weapon",
+        "newWeapon": "New weapon",
+        "noWeapon": "No weapon equipped.",
+        "chooseWeapon": "Weapon",
+        "newWeaponWhat": "The new weapon",
+        "equip": "Equip new weapon",
+        "weaponTeam": "This weapon has effects for the team or that depend on Negative Statuses, which the solo rotation does not count. Pick a team in the Scenario to see them.",
+        "chainInfo": "Compare the current Resonance Chain with a higher one: every node up to it counts (S3 has S1 and S2 too). The comparison plays the Rotation build (or the rotation of a saved team) at each chain, with the buffs of each.",
+        "currentChain": "Current chain:",
+        "compareWith": "Compare with",
+        "chainWhat": "<b>S{{n}}</b>",
+        "chainTeam": "{{nodes}}: effects for the team or that depend on Negative Statuses, which the solo rotation does not count. Pick a team in the Scenario to see them.",
+        "missing": "New hits not in the rotation, not counted: {{hits}}."
     }
 }

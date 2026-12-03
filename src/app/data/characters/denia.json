@@ -1190,7 +1190,8 @@
             "combo": true,
             "multiplier": 13,
             "manual": true
-          }
+          },
+          "replaces": "basic:3"
         },
         {
           "section": "skill",
@@ -1232,7 +1233,8 @@
             ],
             "multiplier": 13,
             "manual": true
-          }
+          },
+          "replaces": "skill:0"
         }
       ]
     },

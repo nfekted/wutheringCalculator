@@ -811,7 +811,8 @@
               }
             ],
             "manual": true
-          }
+          },
+          "after": "forte:1"
         }
       ]
     },

@@ -898,7 +898,8 @@
             ],
             "cost": 1,
             "manual": true
-          }
+          },
+          "replaces": "forte:2"
         }
       ],
       "stateBuffs": {
