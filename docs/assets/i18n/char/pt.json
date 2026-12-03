@@ -205,7 +205,6 @@
         "counted": "Contados: o ATK da arma (no ATK base), o segundo atributo e a parte sempre ativa da passiva. As partes com gatilho são contadas no Rotation build e nos times; as outras ainda não são contadas."
     },
     "echo": {
-        "echo": "Comparador de Echos",
         "disclaimer": "Todos echos são considerados 5* e Level 25.",
         "recommended": "Atributos recomendados para {{name}} são:",
         "attributes": "atributos recomendados",
@@ -305,5 +304,41 @@
         "label": "Visualização",
         "detailed": "Detalhado",
         "total": "Total"
+    },
+    "build": {
+        "title": "Comparador de Build",
+        "tabs": {
+            "echo": "Echo",
+            "weapon": "Arma",
+            "chain": "Evolução da Sequência"
+        },
+        "noBase": "Os atributos base de {{name}} ainda não são conhecidos, então esta comparação não está disponível.",
+        "maxChain": "{{name}} já está na S6.",
+        "scenario": "Cenário",
+        "solo": "Rotação solo (Rotation build)",
+        "team": "Time: {{name}}",
+        "whereSolo": "na rotação de <b>{{char}}</b>",
+        "whereTeam": "no time <b>{{team}}</b>",
+        "better": "{{what}} dá <b>{{perc}}% mais {{type}}</b> ({{value}} <b>VS</b> {{value2}}) {{where}}.",
+        "worse": "{{what}} dá <b>{{perc}}% menos {{type}}</b> ({{value}} <b>VS</b> {{value2}}) {{where}}.",
+        "same": "{{what}} alcança o <b>mesmo {{type}}</b> {{where}}.",
+        "summary": "Atributos de {{name}} antes e depois",
+        "members": "Total por membro",
+        "member": "Membro",
+        "hits": "Total por golpe",
+        "weaponInfo": "Escolha uma arma do mesmo tipo e o rank. A comparação executa o Rotation build (ou a rotação de um time salvo) com a arma atual e com a nova, com os buffs de cada uma. Se a nova arma for melhor, você pode equipá-la.",
+        "currentWeapon": "Arma atual",
+        "newWeapon": "Nova arma",
+        "noWeapon": "Nenhuma arma equipada.",
+        "chooseWeapon": "Arma",
+        "newWeaponWhat": "A nova arma",
+        "equip": "Equipar nova arma",
+        "weaponTeam": "Esta arma tem efeitos para o time ou que dependem de Negative Statuses, que a rotação solo não conta. Escolha um time no Cenário para vê-los.",
+        "chainInfo": "Compare a Sequência atual com uma maior: todos os nós até ela contam (S3 inclui S1 e S2). A comparação executa o Rotation build (ou a rotação de um time salvo) em cada Sequência, com os buffs de cada uma.",
+        "currentChain": "Sequência atual:",
+        "compareWith": "Comparar com",
+        "chainWhat": "A <b>S{{n}}</b>",
+        "chainTeam": "{{nodes}}: efeitos para o time ou que dependem de Negative Statuses, que a rotação solo não conta. Escolha um time no Cenário para vê-los.",
+        "missing": "Golpes novos que não estão na rotação, não contados: {{hits}}."
     }
 }
