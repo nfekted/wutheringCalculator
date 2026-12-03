@@ -1,6 +1,7 @@
 import { Component, ChangeDetectionStrategy, OnInit, inject, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { DataNamePipe } from '../shared/ui/data-name.pipe';
 import { EchoAttribute, EchoCost, EchoData, EchoSlot } from '../data/echos/echo-data.model';
 import { CharacterRecommendation } from '../data/character-data.model';
 import { ECHO_VALUES } from '../data/echos';
@@ -13,11 +14,11 @@ const SUB_COUNT = 5;
 @Component({
   selector: 'app-echo-editor',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [FormsModule, TranslocoPipe],
+  imports: [FormsModule, TranslocoPipe, DataNamePipe],
   template: `
     <div class="space-y-4">
       <div>
-        <p class="flex items-center gap-2 font-bold text-ink"><img [src]="'assets/img/echos/' + echo().id + '.webp'" alt="" class="h-10 w-10 shrink-0" (error)="$any($event.target).hidden = true" />{{ echo().name }}</p>
+        <p class="flex items-center gap-2 font-bold text-ink"><img [src]="'assets/img/echos/' + echo().id + '.webp'" alt="" class="h-10 w-10 shrink-0" (error)="$any($event.target).hidden = true" />{{ echo().name | dataName }}</p>
         <p class="flex items-center gap-1 text-xs text-mute">{{ 'char.echoSet.cost' | transloco: { cost: echo().cost } }} · <img [src]="'assets/img/sonatas/' + sonata() + '.webp'" alt="" class="h-4 w-4 shrink-0" (error)="$any($event.target).hidden = true" />{{ 'sonatas.' + sonata() + '.name' | transloco }}</p>
       </div>
 

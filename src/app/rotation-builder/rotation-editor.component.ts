@@ -90,7 +90,7 @@ export class RotationEditorComponent {
     const kind = character.mode > 0 && hit?.altKind ? hit.altKind : hit?.kind;
     const { value, type } = character.rotationHit(step);
     // An Echo Skill step without a main Echo (or with one that only buffs) is kept, worth 0
-    const name = step.section === 'end' ? dataName(character.data.states?.[step.index]?.name ?? '—') : (hit ? dataName(hit.name) : undefined) ?? this.mainEcho()?.name ?? '—';
+    const name = step.section === 'end' ? dataName(character.data.states?.[step.index]?.name ?? '—') : (hit ? dataName(hit.name) : undefined) ?? (this.mainEcho() ? dataName(this.mainEcho()!.name) : '—');
     return { step, position, name, color: kind ? KIND_COLORS[kind] ?? '' : '', damage: type === 'damage', value };
   }
 

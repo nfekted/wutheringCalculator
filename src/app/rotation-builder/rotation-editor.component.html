@@ -11,9 +11,9 @@
           }
         </optgroup>
       }
-      <optgroup [label]="('char.rotationBuild.echoSkill' | transloco) + ' · ' + (mainEcho()?.name ?? ('char.rotationBuild.noMainEcho' | transloco))">
+      <optgroup [label]="('char.rotationBuild.echoSkill' | transloco) + ' · ' + ((mainEcho()?.name | dataName) || ('char.rotationBuild.noMainEcho' | transloco))">
         @for (option of echoOptions(); track option.index) {
-          <option [value]="'echo:' + option.index">{{ option.name }}</option>
+          <option [value]="'echo:' + option.index">{{ option.name | dataName }}</option>
         } @empty {
           <option value="" disabled>{{ (mainEcho() ? 'char.rotationBuild.echoNoDamage' : 'char.rotationBuild.noMainEcho') | transloco }}</option>
         }

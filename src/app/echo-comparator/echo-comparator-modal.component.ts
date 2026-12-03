@@ -12,6 +12,7 @@ import { attributeLabel, isRecommended } from '../echo-set/echo-attribute';
 import { COSTS, MAX_COST, byRecommendation, costWithout, sonataGroups } from '../echo-set/echo-set-modal.component';
 import { Character } from '../shared/models/character.model';
 import { DialogPanelComponent } from '../shared/ui/dialog-panel.component';
+import { DataNamePipe } from '../shared/ui/data-name.pipe';
 
 /** Attributes of the summary, in display order (names in `char.statRows`) */
 const STAT_ROWS: Array<{ key: keyof Stats; visible?: (c: Character) => boolean }> = [
@@ -42,7 +43,7 @@ interface HitLine {
     templateUrl: './echo-comparator-modal.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
     host: { class: 'block w-[min(90rem,calc(100vw-2rem))]' },
-    imports: [FormsModule, DecimalPipe, TranslocoPipe, DialogPanelComponent, EchoEditorComponent]
+    imports: [FormsModule, DecimalPipe, TranslocoPipe, DialogPanelComponent, EchoEditorComponent, DataNamePipe]
 })
 export class EchoComparatorModalComponent {
 

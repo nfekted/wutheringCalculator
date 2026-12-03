@@ -7,6 +7,7 @@ import { sameAttribute, sonataPieces, sonataStatApplies } from '../core/stat-eng
 import { Character } from '../shared/models/character.model';
 import { CharacterRecommendation } from '../data/character-data.model';
 import { DialogPanelComponent } from '../shared/ui/dialog-panel.component';
+import { DataNamePipe } from '../shared/ui/data-name.pipe';
 import { EchoEditorComponent } from './echo-editor.component';
 import { attributeLabel, isRecommended } from './echo-attribute';
 
@@ -48,7 +49,7 @@ type View =
   templateUrl: './echo-set-modal.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   host: { class: 'block w-[min(60rem,calc(100vw-2rem))]' },
-  imports: [TranslocoPipe, DialogPanelComponent, EchoEditorComponent]
+  imports: [TranslocoPipe, DialogPanelComponent, EchoEditorComponent, DataNamePipe]
 })
 export class EchoSetModalComponent {
 
