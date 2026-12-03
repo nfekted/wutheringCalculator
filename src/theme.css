@@ -20,6 +20,8 @@
   --danger: #d70015;
   --warning: #cc7f08;
   --success: #1f8a3b;
+  --best: #d4a017;
+  --best-glow: rgb(212 160 23 / 0.45);
   --overlay: rgb(15 0 0 / 0.45);
 
   /* elements */
@@ -59,6 +61,8 @@
   --danger: #ff5c52;
   --warning: #ffb340;
   --success: #3ddc6e;
+  --best: #ffd24a;
+  --best-glow: rgb(255 210 74 / 0.35);
   --overlay: rgb(0 0 0 / 0.65);
 
   --fusion: #ff5a4d;
@@ -95,6 +99,7 @@
   --color-danger: var(--danger);
   --color-warning: var(--warning);
   --color-success: var(--success);
+  --color-best: var(--best);
   --color-overlay: var(--overlay);
   --color-fusion: var(--fusion);
   --color-glacio: var(--glacio);
@@ -250,6 +255,18 @@
 
   :root[data-theme="dark"] .ui-glyph {
     filter: none;
+  }
+
+  /* Gold outline: a substat at its max value, or an Echo with the recommended attributes */
+  .ui-best {
+    outline: 2px solid var(--best);
+    outline-offset: 2px;
+    box-shadow: 0 0 10px 2px var(--best-glow);
+  }
+
+  /* Lighter version for one line of a list (a substat at its max value on a saved Echo) */
+  .ui-best-line {
+    box-shadow: 0 0 0 1px var(--best), 0 0 6px 1px var(--best-glow);
   }
 
   .ui-card {

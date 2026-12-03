@@ -60,10 +60,14 @@
     <!-- The 5 slots -->
     <ol class="mt-4 grid gap-3 md:grid-cols-2">
       @for (slot of slots(); track $index; let i = $index) {
-        <li [class]="i === 0 ? 'ui-card p-4 md:col-span-2' : 'ui-card p-4'">
+        <li [class]="i === 0 ? 'ui-card p-4 md:col-span-2' : 'ui-card p-4'" [class.ui-best]="slot && getEcho(slot.echo) && isBest(slot, getEcho(slot.echo)!.cost)">
           <div class="flex items-center justify-between gap-2">
-            <p class="text-xs font-bold uppercase text-mute">
+            <p class="flex items-center gap-1 text-xs font-bold uppercase text-mute">
               {{ (i === 0 ? 'char.echoSet.mainSlot' : 'char.echoSet.slot') | transloco: { n: i + 1 } }}
+              @if (slot && getEcho(slot.echo) && isBest(slot, getEcho(slot.echo)!.cost)) {
+                <span class="material-symbols-outlined text-base text-best" aria-hidden="true" [title]="'char.echoSet.best' | transloco">workspace_premium</span>
+                <span class="sr-only">{{ 'char.echoSet.best' | transloco }}</span>
+              }
             </p>
             @if (slot) {
               <div class="flex gap-1">
@@ -80,7 +84,7 @@
           @if (slot && getEcho(slot.echo); as echo) {
             <p class="mt-1 flex items-center gap-2 font-bold text-ink"><img [src]="'assets/img/echos/' + echo.id + '.webp'" alt="" class="h-10 w-10 shrink-0" (error)="$any($event.target).hidden = true" />{{ echo.name | dataName }}</p>
             <p class="flex items-center gap-1 text-xs text-mute">{{ 'char.echoSet.cost' | transloco: { cost: echo.cost } }} · <img [src]="'assets/img/sonatas/' + slot.sonata + '.webp'" alt="" class="h-4 w-4 shrink-0" (error)="$any($event.target).hidden = true" />{{ 'sonatas.' + slot.sonata + '.name' | transloco }}</p>
-            <ul class="mt-2 space-y-0.5 text-sm">
+            <ul class="mt-2 space-y-1 text-sm">
               @if (mainValue(slot); as main) {
                 <li class="text-ink">{{ mark(main, echo.cost) }}{{ label(main) }} <span class="tabular-nums">{{ main.value }}</span></li>
               }
@@ -88,7 +92,7 @@
                 <li class="text-ink">{{ label(fixed) }} <span class="tabular-nums">{{ fixed.value }}</span></li>
               }
               @for (sub of slot.subs; track $index) {
-                <li class="text-body">{{ mark(sub) }}{{ label(sub) }} <span class="tabular-nums">{{ sub.value }}</span></li>
+                <li class="-mx-1 rounded-sm px-1 text-body" [class.ui-best-line]="isMax(sub)">{{ mark(sub) }}{{ label(sub) }} <span class="tabular-nums">{{ sub.value }}</span></li>
               }
             </ul>
 

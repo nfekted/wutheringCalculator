@@ -2,6 +2,7 @@ import { Component, ChangeDetectionStrategy, OnInit, inject, input, output } fro
 import { FormsModule } from '@angular/forms';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { DataNamePipe } from '../shared/ui/data-name.pipe';
+import { ComboboxComponent, ComboboxOption } from '../shared/ui/combobox.component';
 import { EchoAttribute, EchoCost, EchoData, EchoSlot } from '../data/echos/echo-data.model';
 import { CharacterRecommendation } from '../data/character-data.model';
 import { ECHO_VALUES } from '../data/echos';
@@ -14,7 +15,7 @@ const SUB_COUNT = 5;
 @Component({
   selector: 'app-echo-editor',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [FormsModule, TranslocoPipe, DataNamePipe],
+  imports: [FormsModule, TranslocoPipe, DataNamePipe, ComboboxComponent],
   template: `
     <div class="space-y-4">
       <div>
@@ -41,14 +42,10 @@ const SUB_COUNT = 5;
         <p class="mb-1 text-xs text-mute">{{ 'char.echoSet.subs' | transloco }}</p>
         <div class="space-y-2">
           @for (row of subs; track $index; let i = $index) {
-            <div class="grid grid-cols-[minmax(0,1fr)_7rem] gap-2">
-              <select class="ui-input text-sm" [attr.aria-label]="('char.echoSet.subs' | transloco) + ' ' + (i + 1)"
-                [(ngModel)]="row.sub" (ngModelChange)="row.value = null">
-                <option [ngValue]="null">{{ 'char.echoSet.none' | transloco }}</option>
-                @for (sub of subValues; track $index; let s = $index) {
-                  <option [ngValue]="s" [disabled]="usedElsewhere(s, i)">{{ mark(sub) }}{{ label(sub) }}</option>
-                }
-              </select>
+            <div class="grid grid-cols-[minmax(0,1fr)_7rem] gap-2 rounded-sm" [class.ui-best]="isMax(row)">
+              <app-combobox [options]="subOptions(i)" [value]="row.sub" (valueChange)="row.sub = $event; row.value = null"
+                [label]="('char.echoSet.subs' | transloco) + ' ' + (i + 1)" [placeholder]="'char.echoSet.searchSub' | transloco"
+                [empty]="'char.echoSet.noMatch' | transloco" [clearLabel]="'char.echoSet.clear' | transloco" />
               <select class="ui-input text-sm" [attr.aria-label]="('char.echoSet.value' | transloco) + ' ' + (i + 1)"
                 [(ngModel)]="row.value" [disabled]="row.sub === null">
                 <option [ngValue]="null">–</option>
@@ -63,9 +60,12 @@ const SUB_COUNT = 5;
         </div>
       </div>
 
-      @if (recommended()) {
-        <p class="text-xs text-mute">{{ 'char.echoSet.recommendedMark' | transloco }}</p>
-      }
+      <div class="space-y-1 text-xs text-mute">
+        @if (recommended()) {
+          <p>{{ 'char.echoSet.recommendedMark' | transloco }}</p>
+        }
+        <p><span class="inline-block h-2.5 w-4 rounded-sm border-2 border-best align-middle" aria-hidden="true"></span> {{ 'char.echoSet.maxMark' | transloco }}</p>
+      </div>
 
       <div class="flex justify-end gap-2">
         <button type="button" class="ui-btn ui-btn-secondary" (click)="cancelled.emit()">{{ 'char.echoSet.cancel' | transloco }}</button>
@@ -115,6 +115,22 @@ export class EchoEditorComponent implements OnInit {
   /** A substat does not repeat in the same Echo */
   protected usedElsewhere(sub: number, row: number): boolean {
     return this.subs.some((s, i) => i !== row && s.sub === sub);
+  }
+
+  /** Substats of a row for the search field: the recommended ones first (from the best to the worst), the ones used in other rows blocked */
+  protected subOptions(row: number): ComboboxOption[] {
+    const recommended = this.recommended()?.subs ?? [];
+    const rank = (index: number) => {
+      const r = recommended.findIndex(a => sameAttribute(a, this.subValues[index]));
+      return r < 0 ? Infinity : r;
+    };
+    return this.subValues.map((sub, i) => ({ value: i, label: this.mark(sub) + this.label(sub), disabled: this.usedElsewhere(i, row) }))
+      .sort((a, b) => rank(a.value) - rank(b.value) || a.value - b.value);
+  }
+
+  /** The row has the highest value its substat can roll */
+  protected isMax(row: { sub: number | null; value: number | null }): boolean {
+    return row.sub !== null && row.value === this.subValues[row.sub].values.at(-1);
   }
 
   protected save() {

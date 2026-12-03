@@ -109,6 +109,18 @@ export class EchoSetModalComponent {
     return isRecommended(this.recommended, attribute, cost) ? '★ ' : '';
   }
 
+  /** The substat has the highest value it can roll */
+  protected isMax(sub: EchoAttribute & { value: number }): boolean {
+    return ECHO_VALUES.subs.find(s => sameAttribute(s, sub))?.values.at(-1) === sub.value;
+  }
+
+  /** The Echo has a recommended main attribute and every recommended substat (up to 5; the values do not matter) */
+  protected isBest(slot: EchoSlot, cost: EchoCost): boolean {
+    const subs = this.recommended.subs;
+    return isRecommended(this.recommended, slot.main, cost) && subs.length > 0
+      && slot.subs.filter(sub => isRecommended(this.recommended, sub)).length === Math.min(5, subs.length);
+  }
+
   protected fixedValue(slot: EchoSlot) {
     const echo = getEcho(slot.echo);
     return echo && ECHO_VALUES.main[echo.cost].fixed;
