@@ -7,6 +7,7 @@ import { Character } from '../shared/models/character.model';
 import { DialogPanelComponent } from '../shared/ui/dialog-panel.component';
 import { DataNamePipe } from '../shared/ui/data-name.pipe';
 import { attributeLabel } from '../echo-set/echo-attribute';
+import { dataText } from '../core/game-text';
 
 /** Picks the weapon of the character (only of its weapon type) and its rank; every change is applied at once */
 @Component({
@@ -38,7 +39,7 @@ import { attributeLabel } from '../echo-set/echo-attribute';
               <span class="material-symbols-outlined" aria-hidden="true">close</span>
             </button>
           </div>
-          <p class="mt-3 whitespace-pre-line text-sm text-body">@for (part of rankText(weapon.text); track $index) {@if ($index % 2) {<b class="text-ink">{{ part }}</b>} @else {{{ part }}}}</p>
+          <p class="mt-3 whitespace-pre-line text-sm text-body">@for (part of rankText(passive(weapon)); track $index) {@if ($index % 2) {<b class="text-ink">{{ part }}</b>} @else {{{ part }}}}</p>
           <p class="mt-2 text-xs text-mute">{{ 'char.weapon.counted' | transloco }}</p>
         </div>
       }
@@ -92,11 +93,16 @@ export class WeaponModalComponent {
   protected rankText(text: string): string[] {
     const rank = this.slot()?.rank ?? 1;
     // A group written with the % only on the last value ("30/37.5/45/52.5/60%") keeps the % on every rank
-    return text.split(/([\d.]+%?(?:\/[\d.]+%?){4})/).map((part, i) => {
+    return text.split(/([\d.,]+%?(?:\/[\d.,]+%?){4})/).map((part, i) => {
       if (!(i % 2)) return part;
       const value = part.split('/')[rank - 1];
       return part.endsWith('%') && !value.endsWith('%') ? value + '%' : value;
     });
+  }
+
+  /** The passive in the active language */
+  protected passive(weapon: WeaponData): string {
+    return dataText(`weapon.${weapon.id}`, weapon.text);
   }
 
   protected pick(weapon: WeaponData) {

@@ -8,6 +8,7 @@ import { Character } from '../shared/models/character.model';
 import { CharacterRecommendation } from '../data/character-data.model';
 import { DialogPanelComponent } from '../shared/ui/dialog-panel.component';
 import { DataNamePipe } from '../shared/ui/data-name.pipe';
+import { dataText } from '../core/game-text';
 import { EchoEditorComponent } from './echo-editor.component';
 import { attributeLabel, isRecommended } from './echo-attribute';
 
@@ -87,7 +88,7 @@ export class EchoSetModalComponent {
     if (!echo) return null;
     const id = this.character().data.id;
     return {
-      skill: echo.skill.text.split('\n'),
+      skill: dataText(`echo.${echo.id}`, echo.skill.text).split('\n'),
       forms: echo.skill.hits.length > 1 ? echo.skill.hits.map(hit => hit.name) : [],
       bonuses: echo.mainSlotBonus.filter(bonus => !bonus.character || bonus.character === id).map(bonus => bonus.text),
     };

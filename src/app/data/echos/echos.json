@@ -7,7 +7,7 @@
       11
     ],
     "skill": {
-      "text": "Unleash a freezing shock by performing consecutive forward strikes, with the initial two strikes inflicting 220.16% and 200.16% Glacio DMG respectively, and the final strike dealing 266.88% Glacio DMG. Enemies will be frozen on hit.",
+      "text": "Transform into Lampylumen Myriad. Perform up to 3 consecutive attacks.\nUnleash a freezing shock by performing consecutive forward strikes, with the initial two strikes inflicting 200.16% and 200.16% Glacio DMG respectively, and the final strike dealing 266.88% Glacio DMG. Enemies will be frozen on hit.\nEach shock increases the current character's Glacio DMG by 4.00% and Resonance Skill DMG dealt by 4.00% for 15s, stacking up to 3 times",
       "hits": [
         {
           "name": "Lampylumen Myriad",
@@ -17,7 +17,7 @@
             {
               "stat": "atk",
               "values": [
-                220.16
+                200.16
               ]
             },
             {
@@ -65,7 +65,7 @@
       1
     ],
     "skill": {
-      "text": "Transform into Autopuppet Scout, dealing 272.00% Glacio DMG",
+      "text": "Transform into Autopuppet Scout, dealing 272.00% Glacio DMG to the surroundings, and generate up to 3 Ice Walls to block off the enemies.",
       "hits": [
         {
           "name": "Autopuppet Scout",
@@ -462,7 +462,7 @@
       1
     ],
     "skill": {
-      "text": "Summon a Clang Bang that follows the enemy and eventually self-combusts dealing 32.00%+64 Glacio DMG.",
+      "text": "Summon a Clang Bang that follows the enemy and eventually self-combusts, dealing 32.00%+64 Glacio DMG.",
       "hits": [
         {
           "name": "Clang Bang",
@@ -597,7 +597,7 @@
       15
     ],
     "skill": {
-      "text": "Perform tail strikes up to 2 times. Each strike deals 116.64% Havoc DMG. An additional strike will be performed on hit, dealing 77.76% Havoc DMG.",
+      "text": "Transform into a Havoc Dreadmane to perform up to 2 tail strikes. Each strike deals 116.64% Havoc DMG and inflicts an additional instance of 77.76% Havoc DMG upon hitting the target.",
       "hits": [
         {
           "name": "Havoc Dreadmane",
@@ -633,7 +633,7 @@
       35
     ],
     "skill": {
-      "text": "Deal 288.00% Electro DMG",
+      "text": "Transform into Violet-Feathered Heron and enter a Parry Stance. Counterattack when the Parry stance is over, dealing 288.00% Electro DMG. If attacked during Parry Stance, you can counterattack in advance and additionally recover 5 Concerto Energy.",
       "hits": [
         {
           "name": "Violet-Feathered Heron",
@@ -893,7 +893,7 @@
       20
     ],
     "skill": {
-      "text": "Summon a Lava Larva that deal 38.40% Fusion DMG with each hit.",
+      "text": "Summon a Lava Larva that continuously attacks enemies, dealing 38.40% Fusion DMG with each hit. The Lava Larva disappears when the summoner is switched out or moves too far away.",
       "hits": [
         {
           "name": "Lava Larva",
@@ -1033,7 +1033,7 @@
       5
     ],
     "skill": {
-      "text": "Transform into Nightmare: Tempest Mephis and attack surrounding enemies, dealing 264.60% Electro DMG.",
+      "text": "Transform into Nightmare: Tempest Mephis and attack surrounding enemies, dealing 405.00% Electro DMG.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Electro DMG Bonus and 12.00% Resonance Skill DMG Bonus.\nCD: 25s.",
       "hits": [
         {
           "name": "Nightmare: Tempest Mephis",
@@ -1043,7 +1043,7 @@
             {
               "stat": "atk",
               "values": [
-                264.6
+                405
               ]
             }
           ]
@@ -1122,7 +1122,7 @@
       20
     ],
     "skill": {
-      "text": "Transform into Flautist, continuously emitting Electro lasers, dealing 53.28% Electro DMG for a total of 10 times.",
+      "text": "Transform into Flautist, continuously emitting Electro lasers, dealing 53.28% Electro DMG for a total of 10 times. Gain 1 Concerto Energy every time a hit lands.",
       "hits": [
         {
           "name": "Flautist",
@@ -1404,7 +1404,7 @@
       1
     ],
     "skill": {
-      "text": "Transform into Cyan-Feathered Heron and charge at the enemies, dealing 236.80% Aero DMG",
+      "text": "Transform into Cyan-Feathered Heron and charge at the enemies, dealing 236.80% Aero DMG; This Echo Skill interrupts enemy Special Skills upon dealing damage.\n \nCD: 15s",
       "hits": [
         {
           "name": "Cyan-Feathered Heron",
@@ -1434,7 +1434,7 @@
       26
     ],
     "skill": {
-      "text": "Transform into Hoochief Cyclone and smack the enemies, dealing 268.20% Aero DMG.",
+      "text": "Transform into Hoochief and smack the enemies, dealing 268.20% Aero DMG.",
       "hits": [
         {
           "name": "Hoochief",
@@ -1602,7 +1602,7 @@
       26
     ],
     "skill": {
-      "text": "Summon a Dwarf Cassowary that tracks and attacks the enemy, dealing 38.40% Physical DMG 3 times(s).",
+      "text": "Summon a Dwarf Cassowary that tracks and attacks the enemy, dealing 38.40% Physical DMG 3 time(s).",
       "hits": [
         {
           "name": "Dwarf Cassowary",
@@ -1980,7 +1980,7 @@
       15
     ],
     "skill": {
-      "text": "Transform into Nightmare: Crownless and attack enemies in front, dealing 405.00% Havoc DMG.",
+      "text": "Transform into Nightmare: Crownless and attack enemies in front, dealing 264.60% Havoc DMG. The Resonator with this Echo equipped in their main slot gains 12.00% Havoc DMG Bonus and 12.00% Basic Attack DMG Bonus.\nThis skill has 3 initial charges, replenished once every 12s, max 3 charges. When Nightmare: Crownless hits a target, DMG dealt by this skill is increased by 20.00%. This effect lasts for 2s and does not stack.\nCD: 12s.",
       "hits": [
         {
           "name": "Nightmare: Crownless",
@@ -1990,7 +1990,7 @@
             {
               "stat": "atk",
               "values": [
-                405
+                264.6
               ]
             }
           ]
@@ -2028,7 +2028,7 @@
       20
     ],
     "skill": {
-      "text": "Summon a Tick Tack that charges and bites the enemy. The charge from Tick Tack will deal 68.48% Havoc DMG to the enemy, and the bite will deal 102.72% Havoc DMG to the enemy.",
+      "text": "Summon a Tick Tack that charges and bites the enemy. The charge from Tick Tack will deal 68.48% Havoc DMG to the enemy, and the bite will deal 102.72% Havoc DMG to the enemy. Reduces enemy Vibration Strength by up to 5.00% during 5s.",
       "hits": [
         {
           "name": "Tick Tack",
@@ -2102,7 +2102,7 @@
       26
     ],
     "skill": {
-      "text": "Activate the Echo Skill to summon a fraction of the Fallacy of No Return's power and deal a blast to the surrounding area, inflicting Spectro DMG equal to 15.86% of max HP. Hold Echo Skill to unleash a series of flurry assaults at the cost of STA, each dealing Spectro DMG equal to 1.58% of max HP\nRelease to end the assail in a powerful blow, dealing Spectro DMG equal to 19.82% of max HP.",
+      "text": "Activate the Echo Skill to summon a fraction of the Fallacy of No Return's power and deal a blast to the surrounding area, inflicting Spectro DMG equal to 15.86% of max HP, after which the Resonator gains 10% bonus Energy Regen and all team members 10% bonus ATK for 20s.\nHold Echo Skill to unleash a series of flurry assaults at the cost of STA, each dealing Spectro DMG equal to 1.58% of max HP; Release to end the assail in a powerful blow, dealing Spectro DMG equal to 19.82% of max HP.\nCD: 20s",
       "hits": [
         {
           "name": "Fallacy of No Return",
@@ -2172,7 +2172,7 @@
       23
     ],
     "skill": {
-      "text": "Transform into Stonewall Bracer and charge forward, dealing 112.64% Physical DMG on-hit, then smash to deal 168.96% Physical DMG, and gain a shield of 10.00% of current character's Max HP. Use the Echo skill again to exit the transformation state.",
+      "text": "Transform into Stonewall Bracer and charge forward, dealing 112.64% Physical DMG on-hit, then smash to deal 168.96% Physical DMG, and gain a shield of 10.00% of current character's Max HP that lasts 7s. Use the Echo skill again to exit the transformation state.",
       "hits": [
         {
           "name": "Stonewall Bracer",
@@ -2428,7 +2428,7 @@
       33
     ],
     "skill": {
-      "text": "Transform into Diurnus Knight and charge forward to attack enemies with the sword, dealing 268.20% Spectro DMG.",
+      "text": "Transform into Diurnus Knight and charge forward to attack enemies with the sword, dealing 268.20% Spectro DMG. DMG dealt to enemies inflicted by Spectro Frazzle is increased by 100.00%.\nCD: 15s.",
       "hits": [
         {
           "name": "Diurnus Knight",
@@ -2507,7 +2507,7 @@
       5
     ],
     "skill": {
-      "text": "Transform into Vitreum Dancer and attack surrounding enemies, dealing 313.20% Electro DMG.",
+      "text": "Transform into Vitreum Dancer and attack surrounding enemies, dealing 313.20% Electro DMG.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Electro DMG Bonus.\nCD: 20s.",
       "hits": [
         {
           "name": "Vitreum Dancer",
@@ -2549,7 +2549,7 @@
       13
     ],
     "skill": {
-      "text": "Transform into Rage Against the Statue to attack enemies, dealing 313.20% Spectro DMG. Hold the Echo Skill to maintain the Echo form and charge towards enemies, dealing 469.80% Spectro DMG.",
+      "text": "Transform into Rage Against the Statue to attack enemies, dealing 313.20% Spectro DMG. Hold the Echo Skill to maintain the Echo form and charge towards enemies, dealing 469.80% Spectro DMG.\nCD: 20s.",
       "hits": [
         {
           "name": "Tap",
@@ -2593,7 +2593,7 @@
       13
     ],
     "skill": {
-      "text": "Summon a Capitaneus to jump up and smash enemies, dealing 118.80% Spectro DMG. This attack generates 4 extra Merciless Judgements, each dealing 59.40% Spectro DMG.",
+      "text": "Summon a Capitaneus to jump up and smash enemies, dealing 118.80% Spectro DMG. This attack generates 4 extra Merciless Judgements, each dealing 59.40% Spectro DMG.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Spectro DMG Bonus and 12.00% Heavy Attack DMG Bonus.\nCD: 20s.",
       "hits": [
         {
           "name": "Capitaneus",
@@ -2703,7 +2703,7 @@
       33
     ],
     "skill": {
-      "text": "Transform into Diggy Duggy and jump up into the air to smash onto enemies, dealing 268.20% Physical DMG.",
+      "text": "Transform into Diggy Duggy and jump up into the air to smash onto enemies, dealing 268.20% Physical DMG.\nCD: 15s.",
       "hits": [
         {
           "name": "Diggy Duggy",
@@ -2763,7 +2763,7 @@
       12
     ],
     "skill": {
-      "text": "Summon a Golden Junrock that charges forward, dealing 129.60% Spectro DMG to enemies in its path.",
+      "text": "Summon a Golden Junrock that charges forward, dealing 129.60% Spectro DMG to enemies in its path.\nCD: 8s",
       "hits": [
         {
           "name": "Golden Junrock",
@@ -2792,7 +2792,7 @@
       8
     ],
     "skill": {
-      "text": "Transform into Sagittario to move a certain distance and perform a ranged attack, dealing 268.20% Spectro DMG.\nGetting attacked while moving in the Sagittario form triggers a damage avoiding enhanced Dodge Counter, dealing 268.20% Spectro DMG once and 53.64% Spectro DMG 5 times.",
+      "text": "Transform into Sagittario to move a certain distance and perform a ranged attack, dealing 268.20% Spectro DMG.\nGetting attacked while moving in the Sagittario form triggers form triggers a damage avoiding enhanced Dodge Counter, dealing 268.20% Spectro DMG once and 53.64% Spectro DMG 5 times.\nCD: 15s.",
       "hits": [
         {
           "name": "Ranged",
@@ -2842,7 +2842,7 @@
       21
     ],
     "skill": {
-      "text": "Summon a Frostscourge Stalker to attack enemies, dealing 129.60% Glacio DMG.",
+      "text": "Summon a Frostscourge Stalker to attack enemies, dealing 129.60% Glacio DMG.\nCD: 8s.",
       "hits": [
         {
           "name": "Frostscourge Stalker",
@@ -2871,7 +2871,7 @@
       7
     ],
     "skill": {
-      "text": "Summon a Collapsing Horizon, dealing two instances of 131.94% Havoc DMG to the nearby enemies and obtaining the Core of Collapse for 15s.",
+      "text": "Summon a Collapsing Horizon, dealing two instances of 131.04% Havoc DMG to the nearby enemies and obtaining the Core of Collapse for 15s.\nWhile it lasts, Core of Collapse deals 24.57% Havoc DMG when the active Resonator in the team deals damage. This effect can be triggered once every 0.5s, up to 8 time. Enemies with Havoc Bane take 100% more DMG from this effect.\nThe Resonator with this Echo equipped in the main slot gains 12.00% Havoc DMG Bonus and 12.00% Resonance Liberation DMG Bonus.",
       "hits": [
         {
           "name": "Reminiscence: Threnodian - Leviathan",
@@ -2881,7 +2881,7 @@
             {
               "stat": "atk",
               "values": [
-                131.94
+                131.04
               ],
               "times": 2
             },
@@ -3101,7 +3101,7 @@
       36
     ],
     "skill": {
-      "text": "Transform into Kerasaur to leap into the air and slam down, dealing 268.20% Aero DMG. Shortly after hitting the target, cast Echo Skill again to charge at the target, dealing 268.20% Aero DMG.",
+      "text": "Transform into Kerasaur to leap into the air and slam down, dealing 268.20% Aero DMG. Shortly after hitting the target, cast Echo Skill again to charge at the target, dealing 268.20% Aero DMG.\nThe Resonator with this Echo equipped in the main slot gains 12.00% Aero DMG Bonus and 12.00% Resonance Liberation DMG Bonus.\nCD: 15s",
       "hits": [
         {
           "name": "Slam",
@@ -3160,7 +3160,7 @@
       8
     ],
     "skill": {
-      "text": "Summon a Corrosaurus to attack enemies, dealing 273.60% Fusion DMG.",
+      "text": "Summon a Corrosaurus to attack enemies, dealing 273.60% Fusion DMG.\nThe Resonator with this Echo equipped in the main slot gains 12.00% Fusion DMG Bonus and 20.00% Echo Skill DMG Bonus.\nCD: 20s",
       "hits": [
         {
           "name": "Corrosaurus",
@@ -3526,7 +3526,7 @@
       33
     ],
     "skill": {
-      "text": "Transform into Hurriclaw and charge forward, dealing 156.60% Aero DMG upon hit plus 156.60% Aero DMG with a sweep attack. Hold the Echo Skill to continue charging forward. Use Echo Skill again while charging to perform a sweep attack.",
+      "text": "Transform into Hurriclaw and charge forward, dealing 156.60% Aero DMG upon hit plus 156.60% Aero DMG with a sweep attack. Hold the Echo Skill to continue charging forward. Use Echo Skill again while charging to perform a sweep attack.\nCD: 20s.",
       "hits": [
         {
           "name": "Hurriclaw",
@@ -3899,7 +3899,7 @@
       36
     ],
     "skill": {
-      "text": "Transform into a Pilgrim's Shell to attack nearby enemies, dealing 268.20% Aero DMG.",
+      "text": "Transform into a Pilgrim's Shell to attack nearby enemies, dealing 268.20% Aero DMG.\nCD: 15s",
       "hits": [
         {
           "name": "Pilgrim's Shell",
@@ -3930,7 +3930,7 @@
       21
     ],
     "skill": {
-      "text": "Transform into La Guardia and attack nearby targets, dealing 268.20% Physical DMG. Hold the Echo skill to maintain the Echo form for a while to slash enemies and cast a ranged attack forward. The slash deals 268.20% Physical DMG, and the ranged attack deals 17.87% Physical DMG up to 15 times.",
+      "text": "Transform into La Guardia and attack nearby targets, dealing 268.20% Physical DMG.\nHold the Echo Skill to maintain the Echo form for a while to slash enemies and cast a ranged attack forward. The slash deals 268.20% Physical DMG, and the ranged attack deals 17.87% Physical DMG up to 15 times.\nCD: 15s.",
       "hits": [
         {
           "name": "Tap",
@@ -4102,7 +4102,7 @@
       13
     ],
     "skill": {
-      "text": "Summon a Devotee's Flesh to attack enemies, dealing 43.20% Aero DMG 3 times.",
+      "text": "Summon a Devotee's Flesh to attack enemies, dealing 43.20% Aero DMG 3 times.\nCD: 8s",
       "hits": [
         {
           "name": "Devotee's Flesh",
@@ -4266,7 +4266,7 @@
       13
     ],
     "skill": {
-      "text": "Summon a Sacerdos to attack enemies, dealing 64.80% Aero DMG 2 times.",
+      "text": "Summon a Sacerdos to attack enemies, dealing 64.80% Aero DMG 2 times.\nCD: 8s.",
       "hits": [
         {
           "name": "Sacerdos",
@@ -4429,7 +4429,7 @@
       12
     ],
     "skill": {
-      "text": "Summon a Lottie Lost to attack enemies, dealing 129.60% Spectro DMG.",
+      "text": "Summon a Lottie Lost to attack enemies, dealing 129.60% Spectro DMG.\nCD: 8s.",
       "hits": [
         {
           "name": "Lottie Lost",
@@ -4542,7 +4542,7 @@
       21
     ],
     "skill": {
-      "text": "Transform into Nocturnus Knight and strike enemies in front of you from the air, dealing 268.20% Havoc DMG.",
+      "text": "Transform into Nocturnus Knight and strike enemies in front of you from the air, dealing 268.20% Havoc DMG.\nCD: 15s.",
       "hits": [
         {
           "name": "Nocturnus Knight",
@@ -4613,7 +4613,7 @@
       21
     ],
     "skill": {
-      "text": "Summon a Voltscourge Stalker to perform 3 stages of attacks on enemies, each dealing 43.20% Electro DMG.",
+      "text": "Summon a Voltscourge Stalker to perform 3 stages of attacks on enemies, each dealing 43.20% Electro DMG.\nCD: 8s.",
       "hits": [
         {
           "name": "Voltscourge Stalker",
@@ -4643,7 +4643,7 @@
       12
     ],
     "skill": {
-      "text": "Summon a Hocus Pocus to attack enemies with 3 consecutive strikes, each dealing 43.20% Havoc DMG.",
+      "text": "Summon a Hocus Pocus to attack enemies with 3 consecutive strikes, each dealing 43.20% Havoc DMG.\nCD: 8s.",
       "hits": [
         {
           "name": "Hocus Pocus",
@@ -4793,7 +4793,7 @@
       12
     ],
     "skill": {
-      "text": "Transform into Questless Knight and smash the surrounding enemies, dealing 313.20% Electro DMG.",
+      "text": "Transform into Questless Knight and smash the surrounding enemies, dealing 313.20% Electro DMG.\nCD: 20s.",
       "hits": [
         {
           "name": "Questless Knight",
@@ -4823,7 +4823,7 @@
       12
     ],
     "skill": {
-      "text": "Transform into Cuddle Wuddle and attack enemies with 4 strikes dealing 46.98% Physical DMG and 1 strike dealing 125.28% Physical DMG.",
+      "text": "Transform into Cuddle Wuddle and attack enemies with 4 strikes dealing 46.98% Physical DMG and 1 strike dealing 125.28% Physical DMG.\nCD: 20s.",
       "hits": [
         {
           "name": "Cuddle Wuddle",
@@ -4859,7 +4859,7 @@
       12
     ],
     "skill": {
-      "text": "Transform into Sentry Construct and attack enemies in front, dealing 405.00% Glacio DMG. Use Echo Skill to transform into Sentry Construct and dive into enemies from the air, dealing 405.00% Glacio DMG and freezing the target.",
+      "text": "Transform into Sentry Construct and attack enemies in front, dealing 405.00% Glacio DMG. Each time the Resonator with this Echo casts Resonance Liberation, it charges the Strike Capacitor.\nOnce Strike Capacitor is at max level, the Echo Skill cooldown will be reset. Use Echo Skill to transform into Sentry Construct and dive into enemies from the air, dealing 405.00% Glacio DMG and freezing the target.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Glacio DMG Bonus and 12.00% Resonance Skill DMG Bonus.\nCD: 25s.",
       "hits": [
         {
           "name": "Sentry Construct",
@@ -5129,7 +5129,7 @@
       34
     ],
     "skill": {
-      "text": "Summon a Geospider S4 to attack enemies, dealing 51.84% Spectro DMG once and 77.76% Spectro DMG once.",
+      "text": "Summon a Geospider S4 to attack enemies, dealing 51.84% Spectro DMG once and 77.76% Spectro DMG once.\n \n CD: 8s.",
       "hits": [
         {
           "name": "Geospider S4",
@@ -5251,7 +5251,7 @@
       37
     ],
     "skill": {
-      "text": "Summon a Frostbite Coleoid to punch enemies, dealing 192.6% Glacio DMG.",
+      "text": "Summon a Frostbite Coleoid to punch enemies, dealing 192.60% Glacio DMG.",
       "hits": [
         {
           "name": "Frostbite Coleoid",
@@ -5315,7 +5315,7 @@
       37
     ],
     "skill": {
-      "text": "Transform into a Tremor Warrior and viciously attack enemies in the front, dealing 205.2% Electro DMG.",
+      "text": "Transform into a Tremor Warrior and viciously attack enemies in the front, dealing 205.20% Electro DMG.",
       "hits": [
         {
           "name": "Tremor Warrior",
@@ -5467,7 +5467,7 @@
       37
     ],
     "skill": {
-      "text": "Summon a Windlash Coleoid to kick enemies, dealing 268.2% Aero DMG.",
+      "text": "Transform into a Windlash Coleoid to kick enemies, dealing 268.20% Aero DMG.",
       "hits": [
         {
           "name": "Windlash Coleoid",
@@ -5495,7 +5495,7 @@
       34
     ],
     "skill": {
-      "text": "Summon Sigillum to unleash two attacks, dealing 68.4% and 205.20% Fusion DMG respectively.",
+      "text": "Summon Sigillum to unleash two attacks, dealing 68.40% and 205.20% Fusion DMG respectively.\nWhen equipped in the main slot by Aemeath, it grants 25.00% Resonance Liberation DMG Bonus.\nCD: 20s",
       "hits": [
         {
           "name": "Sigillum",
@@ -5585,7 +5585,7 @@
       2
     ],
     "skill": {
-      "text": "Transform into a Kronablight, soar into the air, and dive to deal 268.20% Electro DMG to enemies.",
+      "text": "Transform into a Kronablight, soar into the air, and dive to deal 268.20% Electro DMG to the enemies.\nCD: 15s",
       "hits": [
         {
           "name": "Kronablight",
@@ -5615,7 +5615,7 @@
       37
     ],
     "skill": {
-      "text": "Summon a Glommoth to stomp enemies, dealing 273.60% Glacio DMG.",
+      "text": "Summon a Glommoth to stomp enemies, dealing 273.60% Glacio DMG.\nCasting Outro Skill within 15s after summoning Glommoth grants 12.00% Glacio DMG Bonus to the incoming Resonator for 15s.\nCD: 20s.",
       "hits": [
         {
           "name": "Glommoth",
@@ -5659,7 +5659,7 @@
       25
     ],
     "skill": {
-      "text": "Transform into an Iceglint Dancer to attack enemies, dealing 205.20% Glacio DMG.",
+      "text": "Transform into an Iceglint Dancer to attack enemies, dealing 205.20% Glacio DMG.\nCD: 8s.",
       "hits": [
         {
           "name": "Iceglint Dancer",
@@ -5690,7 +5690,7 @@
       37
     ],
     "skill": {
-      "text": "Summon a Shadow Stepper to attack enemies, dealing 129.60% Havoc DMG.",
+      "text": "Summon a Shadow Stepper to attack enemies, dealing 129.60% Havoc DMG.\nCD: 8s.",
       "hits": [
         {
           "name": "Shadow Stepper",
@@ -5761,7 +5761,7 @@
       25
     ],
     "skill": {
-      "text": "Summon Nameless Explorer to attack enemies along its path, dealing 273.60% Aero DMG.",
+      "text": "Summon Nameless Explorer to attack enemies along its path, dealing 273.60% Aero DMG.\nThe Resonator with this Echo equipped in their main slot gains 12.00% Aero DMG Bonus and 20.00% Echo Skill DMG Bonus.\nCD: 20s.",
       "hits": [
         {
           "name": "Nameless Explorer",
@@ -5854,7 +5854,7 @@
       25
     ],
     "skill": {
-      "text": "Transform into Voidwing Moth, dealing 405.00% Spectro DMG to nearby enemies. Hold Echo Skill to continuously attack, dealing up to 12 instances of 49.33% Spectro DMG.",
+      "text": "{Cus:Ipt,Touch=Tap PC=Press Gamepad=Press} Echo Skill to transform into Voidwing Moth, dealing 405.00% Spectro DMG to nearby enemies.\nHold Echo Skill to continuously attack, dealing up to 12 instances of 49.33% Spectro DMG.\nWithin 15s after using this Echo skill, casting Outro Skill increases the incoming Resonator's ATK by 12.00% for 15s.\nCD: 25s",
       "hits": [
         {
           "name": "Tap",
@@ -6316,7 +6316,7 @@
       18
     ],
     "skill": {
-      "text": "Transform into Calamity Effigy to deal 405.00% Aero DMG.",
+      "text": "Transform into Calamity Effigy to deal 405.00% Aero DMG.\nThe Resonator with this Echo equipped in the main slot gains 10.00% Aero DMG Bonus, and additionally gains 10.00% Aero DMG Bonus for 15s when inflicting Tune Strain - Shifting on the target.\nCD: 25s",
       "hits": [
         {
           "name": "Calamity Effigy",
@@ -6676,7 +6676,7 @@
       10
     ],
     "skill": {
-      "text": "Use Echo Skill to summon a Formrender, dealing 273.60% Fusion DMG.",
+      "text": "Use Echo Skill to summon a Formrender, dealing 273.60% Fusion DMG.\nThe Resonator with this Echo equipped in the main slot gains 10.00% Energy Regen.\nCD: 20s",
       "hits": [
         {
           "name": "Formrender",
@@ -6715,7 +6715,7 @@
       9
     ],
     "skill": {
-      "text": "Use Echo Skill to summon a Soulfrayer, dealing 91.18% Electro DMG 3 times.",
+      "text": "Use Echo Skill to summon a Soulfrayer, dealing 91.18% Electro DMG 3 times.\nCasting Outro Skill within 15s after summoning Soulfrayer grants 12.00% Electro DMG Bonus to the incoming Resonator for 15s.\nCD: 20s",
       "hits": [
         {
           "name": "Soulfrayer",
@@ -6758,7 +6758,7 @@
       17
     ],
     "skill": {
-      "text": "Summon a Jade Nether Serpent that bombards the target with fireballs, dealing 12.96% Fusion DMG 5 times, then 64.80% Fusion DMG once.",
+      "text": "Summon a Jade Nether Serpent that bombards the target with fireballs, dealing 12.96% Fusion DMG 5 times, then 64.80% Fusion DMG once.\nCD: 8s",
       "hits": [
         {
           "name": "Jade Nether Serpent",
@@ -6793,7 +6793,7 @@
       17
     ],
     "skill": {
-      "text": "Summon a Bloomburst Puppet to startle the target, dealing 1 instance of 25.92% Glacio DMG, followed by 2 instances of 12.96% Glacio DMG and 1 instance of 77.76% Glacio DMG.",
+      "text": "Summon a Bloomburst Puppet to startle the target, dealing 1 instance of 25.92% Glacio DMG, followed by 2 instances of 12.96% Glacio DMG and 1 instance of 77.76% Glacio DMG.\nCD: 8s",
       "hits": [
         {
           "name": "Bloomburst Puppet",
@@ -6835,7 +6835,7 @@
       10
     ],
     "skill": {
-      "text": "Summon a Skywatch Lancer to attack the target, dealing 32.09% Aero DMG 6 times.",
+      "text": "Summon a Skywatch Lancer to attack the target, dealing 32.09% Aero DMG 6 times.\nCD: 15s",
       "hits": [
         {
           "name": "Skywatch Lancer",

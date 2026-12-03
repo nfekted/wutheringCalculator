@@ -16,3 +16,8 @@ export function gameText(key: string, params?: Record<string, string>): string {
 export function dataName(name: string): string {
   return finder(`names.${name}`) ?? name;
 }
+
+/** A long text from the game data (weapon passive, Echo Skill...) in the active language (`texts` of the root i18n, e.g. `texts.weapon.<id>`); the data text when it has none */
+export function dataText(key: string, text: string): string {
+  return finder(`texts.${key}`) ?? text;
+}
