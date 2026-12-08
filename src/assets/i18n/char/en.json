@@ -340,5 +340,23 @@
         "chainWhat": "<b>S{{n}}</b>",
         "chainTeam": "{{nodes}}: effects for the team or that depend on Negative Statuses, which the solo rotation does not count. Pick a team in the Scenario to see them.",
         "missing": "New hits not in the rotation, not counted: {{hits}}."
+    },
+    "breakdown": {
+        "open": "Where {{stat}} comes from",
+        "title": "{{stat}}: where it comes from",
+        "source": "Source",
+        "value": "Value",
+        "calculation": "Calculation",
+        "base": "Base character",
+        "weaponAtk": "Weapon ATK",
+        "start": "Start value",
+        "echo": "Echo {{slot}}: {{name}}",
+        "mainSlot": "Main Echo bonus: {{name}}",
+        "weapon": "Weapon: {{name}} R{{rank}}",
+        "sonata": "Sonata: {{name}} ({{pieces}} pcs)",
+        "chain": "Resonance Chain (S{{n}})",
+        "forte": "Forte Circuit",
+        "passive": "Character passive",
+        "fromRegen": "{{name}} (from Energy Regen)"
     }
 }

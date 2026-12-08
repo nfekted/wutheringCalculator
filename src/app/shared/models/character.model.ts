@@ -3,7 +3,7 @@ import { CharacterData, Hit, RotationStep } from "../../data/character-data.mode
 import { EchoData, EchoSlot } from "../../data/echos/echo-data.model";
 import { getEcho } from "../../data/echos";
 import { chainData } from "../../core/resonance-chain";
-import { BaseStats, chainModifier, echoModifier, emptyModifier, finalStats, forteModifier, mainSlotModifier, sonataModifier, sumModifiers, weaponModifier } from "../../core/stat-engine";
+import { BaseStats, StatSource, chainModifier, echoModifier, emptyModifier, finalStats, forteModifier, mainSlotModifier, sonataModifier, sonataPieces, sumModifiers, weaponModifier } from "../../core/stat-engine";
 import { WeaponSlot } from "../../data/weapons/weapon-data.model";
 import { getWeapon } from "../../data/weapons";
 import { CharacterSave } from "./character-save.model";
@@ -53,6 +53,9 @@ export class Character implements Stats {
 
     /** Resonance Chain (0 to 6); each node needs the previous ones, so S3 has S1 to S3 active */
     chain: number = 0;
+
+    /** What each source adds to the attributes, as last applied (empty without a base); shown in the breakdown of each attribute */
+    statSources: StatSource[] = [];
 
     levels: Levels = { basic: 1, skill: 1, liberation: 1, intro: 1, forte: 1 };
     results: CharacterResults = emptyResults();
@@ -113,14 +116,23 @@ export class Character implements Stats {
      */
     applyEchoSet() {
         if (!this.hasBase) return;
-        const modifiers = [...this.echoSet.filter(slot => !!slot).map(slot => echoModifier(slot, this.data.type)),
-            mainSlotModifier(this.echoSet[0], this.data.id, this.data.type), weaponModifier(this.weapon, this.data.type),
-            chainModifier(this.baseData, this.chain), forteModifier(this.baseData)];
+        const type = this.data.type;
         const passive = emptyModifier();
         passive.add.energyRegen = this.data.passiveStats?.energyRegen ?? 0;
-        const first = finalStats(this.baseStats, sumModifiers([...modifiers, passive, sonataModifier(this.echoSet, this.data.type)]), this);
-        const sonatas = sonataModifier(this.echoSet, this.data.type, first.energyRegen);
-        Object.assign(this, finalStats(this.baseStats, sumModifiers([...modifiers, passive, sonatas]), this));
+        const sources = (energyRegen: number): StatSource[] => [
+            ...this.echoSet.flatMap((slot, i): StatSource[] => slot ? [{ kind: 'echo', id: slot.echo, slot: i + 1, modifier: echoModifier(slot, type) }] : []),
+            { kind: 'mainSlot', id: this.echoSet[0]?.echo, modifier: mainSlotModifier(this.echoSet[0], this.data.id, type) },
+            { kind: 'weapon', modifier: weaponModifier(this.weapon, type) },
+            { kind: 'chain', modifier: chainModifier(this.baseData, this.chain) },
+            { kind: 'forte', modifier: forteModifier(this.baseData) },
+            { kind: 'passive', modifier: passive },
+            ...[...sonataPieces(this.echoSet)].map(([id, pieces]): StatSource =>
+                ({ kind: 'sonata', id, pieces, modifier: sonataModifier(this.echoSet.filter(slot => slot?.sonata === id), type, energyRegen) })),
+        ];
+        const total = (list: StatSource[]) => sumModifiers(list.map(source => source.modifier));
+        const first = finalStats(this.baseStats, total(sources(0)), this);
+        this.statSources = sources(first.energyRegen);
+        Object.assign(this, finalStats(this.baseStats, total(this.statSources), this));
         const fromRegen = this.data.atkFromEnergyRegen;
         if (fromRegen) this.dmg += Math.round(Math.min(fromRegen.max, Math.max(0, this.energyRegen - fromRegen.over) * fromRegen.per));
     }

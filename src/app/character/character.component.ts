@@ -10,6 +10,7 @@ import { BuildComparatorData } from '../build-comparator/build-scenario';
 import { EchoSetModalComponent } from '../echo-set/echo-set-modal.component';
 import { RotationBuilderModalComponent } from '../rotation-builder/rotation-builder-modal.component';
 import { WeaponModalComponent } from '../weapon/weapon-modal.component';
+import { StatBreakdownData, StatBreakdownModalComponent } from './stat-breakdown-modal.component';
 import { getWeapon } from '../data/weapons';
 import { Character } from '../shared/models/character.model';
 import { Team } from '../shared/models/team.model';
@@ -146,6 +147,12 @@ export class CharacterComponent {
   protected openWeapon() {
     const ref = this.dialog.open(WeaponModalComponent, { data: this.character(), backdropClass: 'app-backdrop', ariaLabelledBy: 'weapon-title' });
     ref.closed.subscribe(() => this.changed.emit());
+  }
+
+  /** Where a calculated attribute comes from */
+  protected openBreakdown(key: keyof Stats) {
+    const data: StatBreakdownData = { character: this.character(), key };
+    this.dialog.open(StatBreakdownModalComponent, { data, backdropClass: 'app-backdrop', ariaLabelledBy: 'breakdown-title' });
   }
 
   protected openEchoSet() {

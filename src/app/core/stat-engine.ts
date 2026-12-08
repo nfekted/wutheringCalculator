@@ -19,9 +19,24 @@ export interface StatModifier {
   add: Partial<Record<AddStat, number>>;
 }
 
-const CRIT_RATE = 5;
-const CRIT_DMG = 150;
-const ENERGY_REGEN = 100;
+/** A labelled modifier, for the breakdown of each attribute: an Echo (by slot), a Sonata (by id), the weapon... */
+export interface StatSource {
+  kind: 'echo' | 'mainSlot' | 'weapon' | 'sonata' | 'chain' | 'forte' | 'passive';
+  /** Echo or Sonata id */
+  id?: number;
+  /** Echo slot (1 to 5) */
+  slot?: number;
+  /** Sonata pieces */
+  pieces?: number;
+  modifier: StatModifier;
+}
+
+/** Value of the attributes no source changes yet (HP, ATK and DEF start at the base) */
+export const START_STATS: Partial<Record<AddStat, number>> = { cChance: 5, cDmg: 150, energyRegen: 100 };
+
+const CRIT_RATE = START_STATS.cChance!;
+const CRIT_DMG = START_STATS.cDmg!;
+const ENERGY_REGEN = START_STATS.energyRegen!;
 
 export function emptyModifier(): StatModifier {
   return { flat: { hp: 0, dmg: 0, def: 0 }, pct: { hp: 0, dmg: 0, def: 0 }, add: {} };

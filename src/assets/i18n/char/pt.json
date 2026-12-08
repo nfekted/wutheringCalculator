@@ -340,5 +340,23 @@
         "chainWhat": "A <b>S{{n}}</b>",
         "chainTeam": "{{nodes}}: efeitos para o time ou que dependem de Negative Statuses, que a rotação solo não conta. Escolha um time no Cenário para vê-los.",
         "missing": "Golpes novos que não estão na rotação, não contados: {{hits}}."
+    },
+    "breakdown": {
+        "open": "De onde vem {{stat}}",
+        "title": "{{stat}}: de onde vem",
+        "source": "Origem",
+        "value": "Valor",
+        "calculation": "Cálculo",
+        "base": "Personagem base",
+        "weaponAtk": "ATQ da arma",
+        "start": "Valor inicial",
+        "echo": "Echo {{slot}}: {{name}}",
+        "mainSlot": "Bônus do Echo principal: {{name}}",
+        "weapon": "Arma: {{name}} R{{rank}}",
+        "sonata": "Sonata: {{name}} ({{pieces}} peças)",
+        "chain": "Cadeia de Ressonância (S{{n}})",
+        "forte": "Circuito Forte",
+        "passive": "Passiva do personagem",
+        "fromRegen": "{{name}} (da Regen. de Energia)"
     }
 }

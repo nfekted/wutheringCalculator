@@ -104,7 +104,15 @@
         <div class="mt-4 grid grid-cols-2 gap-4">
           @for (f of fields(); track f.key) {
             <label class="block text-xs text-mute" [class.col-span-2]="f.key === 'dmg'">
-              <span class="mb-1 block">{{ 'char.statRows.' + f.key | transloco }}</span>
+              <span class="mb-1 flex items-center gap-1">
+                {{ 'char.statRows.' + f.key | transloco }}
+                @if (locked(f)) {
+                  <button type="button" class="ui-icon-btn h-5 w-5" [attr.aria-label]="'char.breakdown.open' | transloco: { stat: ('char.statRows.' + f.key | transloco) }"
+                    [title]="'char.breakdown.open' | transloco: { stat: ('char.statRows.' + f.key | transloco) }" (click)="openBreakdown(f.key)">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">info</span>
+                  </button>
+                }
+              </span>
               <!-- The attributes the Echos change are calculated: shown only, never written back by ngModel -->
               @if (locked(f)) {
                 <input type="number" class="ui-input bg-surface-2 text-sm" readonly [value]="character()[f.key]" />
