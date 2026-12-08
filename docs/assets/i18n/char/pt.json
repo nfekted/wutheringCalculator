@@ -355,7 +355,7 @@
         "weapon": "Arma: {{name}} R{{rank}}",
         "sonata": "Sonata: {{name}} ({{pieces}} peças)",
         "chain": "Cadeia de Ressonância (S{{n}})",
-        "forte": "Circuito Forte",
+        "forte": "Bônus de Atributo",
         "passive": "Passiva do personagem",
         "fromRegen": "{{name}} (da Regen. de Energia)"
     }

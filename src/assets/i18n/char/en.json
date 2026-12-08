@@ -355,7 +355,7 @@
         "weapon": "Weapon: {{name}} R{{rank}}",
         "sonata": "Sonata: {{name}} ({{pieces}} pcs)",
         "chain": "Resonance Chain (S{{n}})",
-        "forte": "Forte Circuit",
+        "forte": "Stat Bonus",
         "passive": "Character passive",
         "fromRegen": "{{name}} (from Energy Regen)"
     }

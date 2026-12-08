@@ -107,9 +107,9 @@
               <span class="mb-1 flex items-center gap-1">
                 {{ 'char.statRows.' + f.key | transloco }}
                 @if (locked(f)) {
-                  <button type="button" class="ui-icon-btn h-5 w-5" [attr.aria-label]="'char.breakdown.open' | transloco: { stat: ('char.statRows.' + f.key | transloco) }"
+                  <button type="button" class="ui-icon-btn h-4 w-4" [attr.aria-label]="'char.breakdown.open' | transloco: { stat: ('char.statRows.' + f.key | transloco) }"
                     [title]="'char.breakdown.open' | transloco: { stat: ('char.statRows.' + f.key | transloco) }" (click)="openBreakdown(f.key)">
-                    <span class="material-symbols-outlined text-base" aria-hidden="true">info</span>
+                    <span class="material-symbols-outlined text-sm! leading-none!" aria-hidden="true">info</span>
                   </button>
                 }
               </span>
