@@ -927,7 +927,7 @@ function outroLabel(buff: OutroBuff): string {
 
 function statLabel(buff: StatBuff): string {
   const name = nameText(buff.name);
-  if (buff.stat === 'flatAtk') return `${name} (ATK +${buff.value})`;
+  if (buff.stat === 'flatAtk') return `${name} (${gameText('game.stat.flatAtk')} +${buff.value})`;
   const stat = gameText(`game.stat.${buff.stat}`);
   return `${name} (${stat} +${buff.value}%)`;
 }

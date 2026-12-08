@@ -27,7 +27,7 @@ import { dataText } from '../core/game-text';
             <img [src]="'assets/img/weapons/' + weapon.id + '.webp'" alt="" class="h-16 w-16 shrink-0 rounded-sm bg-surface-2" (error)="$any($event.target).hidden = true" />
             <div class="min-w-0 flex-1">
               <p class="font-bold text-ink">{{ weapon.name | dataName }}</p>
-              <p class="text-xs text-mute">ATK {{ weapon.atk }} · {{ label(weapon) }} {{ weapon.main.value }}</p>
+              <p class="text-xs text-mute">{{ 'char.attr.dmg' | transloco }} {{ weapon.atk }} · {{ label(weapon) }} {{ weapon.main.value }}</p>
               <div role="group" [attr.aria-label]="'char.weapon.rank' | transloco" class="mt-2 flex gap-1">
                 @for (rank of ranks; track rank) {
                   <button type="button" class="ui-icon-btn h-8 w-10 text-sm font-bold" [attr.aria-pressed]="slot()!.rank === rank"
@@ -50,7 +50,7 @@ import { dataText } from '../core/game-text';
             <img [src]="'assets/img/weapons/' + weapon.id + '.webp'" alt="" class="h-8 w-8 shrink-0" (error)="$any($event.target).hidden = true" />
             <span class="min-w-0">
               <span class="block truncate">{{ star(weapon) }}{{ weapon.name | dataName }}</span>
-              <span class="block text-xs text-mute">ATK {{ weapon.atk }} · {{ label(weapon) }} {{ weapon.main.value }}</span>
+              <span class="block text-xs text-mute">{{ 'char.attr.dmg' | transloco }} {{ weapon.atk }} · {{ label(weapon) }} {{ weapon.main.value }}</span>
             </span>
           </button>
         } @empty {

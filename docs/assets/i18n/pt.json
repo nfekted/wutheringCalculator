@@ -73,8 +73,8 @@
             "coordinated": "Coordenado"
         },
         "stat": {
-            "atk": "ATK",
-            "flatAtk": "ATK",
+            "atk": "ATQ",
+            "flatAtk": "ATQ",
             "def": "DEF",
             "damageBonus": "DMG",
             "elementalBonus": "Dano Elemental",
@@ -2258,7 +2258,7 @@
         "Yang Changes, Yin Unites": "Yang Transforma, Yin Converge",
         "Fire of Life": "Chama da Vida",
         "Dream Aroma": "Aroma do Sonho",
-        "Silvered Dream - ATK": "Sonho Prateado - ATK",
+        "Silvered Dream - ATK": "Sonho Prateado - ATQ",
         "Silvered Dream - Echo Crit. Rate": "Sonho Prateado - Taxa Crít. de Echo",
         "Silvered Dream - Echo Crit. DMG": "Sonho Prateado - Dano Crít. de Echo",
         "Dreamland - Crit. Rate": "Recanto das Flores - Taxa Crít.",
@@ -2629,7 +2629,7 @@
             "160": "Invoca Explorador Anônimo para atacar inimigos em seu caminho, causando 273,60% de Dano Pneumático.\nO Ressonante com este Eco equipado em seu espaço principal ganha 12,00% de Bônus de Dano Pneumático e 20,00% de Bônus de Dano de Habilidade de Eco.\nRecarga: 20s.",
             "161": "Invoca a Criação de Alefe-1 para causar 21,88% Dano Criogênico 5 vezes e 164,16% Dano Criogênico 1 vez aos inimigos.\nO Ressonante com este Eco equipado no espaço principal ganha 12,00% Bônus de Dano Criogênico e 12,00% Bônus de Dano de Liberação de Ressonância.",
             "162": "{Cus:Ipt,Touch=Toque PC=Pressione Gamepad=Pressione} Habilidade de Eco para se transformar em Mariposa Asa do Vazio, causando 405,00% de Dano Fotônico a inimigos próximos.\nMantenha pressionada a Habilidade de Eco para atacar continuamente, causando até 12 instâncias de 49,33% de Dano Fotônico.\nDurante 15s após usar esta habilidade de Eco, usar Habilidade Outro aumenta o ATQ do Ressonante que entra em 12,00% por 15s.\nRecarga: 25s",
-            "163": "Use a Habilidade de Eco para causar 16 instâncias de Dano Físico equivalente a 10,26% do ATQ em inimigos dentro do alcance.\nQuando Lucy ou Rebecca equipa este Eco no slot principal, a Taxa CRIT é aumentada em 15% e elas desbloqueiam Habilidades de Eco especiais.\nSe equipado por Lucy:\n- {Cus:Ipt,Touch=Toque PC=Pressione Gamepad=Pressione} o botão de Habilidade de Eco para causar Dano Fotônico equivalente a 273,60% do ATQ a inimigos próximos.\n- Segure o botão de Habilidade de Eco para causar Dano Fotônico equivalente a 273,60% do ATQa inimigos próximos e entrar em um estado especial de movimento, aumentando a velocidade de deslocamento de Lucy e desacelerando os inimigos próximos.\nSe equipado por Rebecca:\n- Use a Habilidade de Eco para disparar mísseis, causando 16 instâncias de Dano Voltaico equivalente a 17,10% do ATQ aos inimigos.",
+            "163": "Use a Habilidade de Eco para causar 16 instâncias de Dano Físico equivalente a 10,26% do ATQ em inimigos dentro do alcance.\nQuando Lucy ou Rebecca equipa este Eco no slot principal, a Taxa CRIT é aumentada em 15% e elas desbloqueiam Habilidades de Eco especiais.\nSe equipado por Lucy:\n- {Cus:Ipt,Touch=Toque PC=Pressione Gamepad=Pressione} o botão de Habilidade de Eco para causar Dano Fotônico equivalente a 273,60% do ATQ a inimigos próximos.\n- Segure o botão de Habilidade de Eco para causar Dano Fotônico equivalente a 273,60% do ATQ a inimigos próximos e entrar em um estado especial de movimento, aumentando a velocidade de deslocamento de Lucy e desacelerando os inimigos próximos.\nSe equipado por Rebecca:\n- Use a Habilidade de Eco para disparar mísseis, causando 16 instâncias de Dano Voltaico equivalente a 17,10% do ATQ aos inimigos.",
             "164": "Use a Habilidade de Eco para atacar os inimigos próximos, causando 109,44% de Dano Aniquilante e invocando 4 Lâminas das Mil Memórias que duram 15s.\nEnquanto as Lâminas das Mil Memórias durarem, quando o ressonante infligir Perdição de Devastação, consome 1 Lâmina das Mil Memórias para causar 41,04% de Dano Devastação uma vez ao alvo. Este efeito pode ser acionado uma vez a cada 1s.\nRessonantes com este Eco equipado no espaço principal ganham 12,00% de Dano Devastação e 12,00% de Dano de Ataque Pesado.",
             "165": "Use a Habilidade de Eco para invocar o Leão Soberano da Névoa para cuspir fogo nos inimigos, causando 7 estágios de 33,93% de Dano Térmico.",
             "166": "Use a Habilidade de Eco para invocar o Pavilhão Proibido para esmagar os inimigos, causando 237,60% de Dano Criogênico.\nRessonantes com este Eco equipado no espaço principal ganham 10,00% de Bônus de Cura.",

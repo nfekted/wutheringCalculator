@@ -27,7 +27,7 @@ import { ScenarioPickerComponent } from './scenario-picker.component';
             <img [src]="'assets/img/weapons/' + weapon.id + '.webp'" alt="" class="h-12 w-12 shrink-0" (error)="$any($event.target).hidden = true" />
             <div class="min-w-0">
               <p class="truncate text-sm font-medium text-ink">{{ weapon.name | dataName }} · R{{ current()!.rank }}</p>
-              <p class="text-xs text-mute">ATK {{ weapon.atk }} · {{ label(weapon) }} {{ weapon.main.value }}</p>
+              <p class="text-xs text-mute">{{ 'char.attr.dmg' | transloco }} {{ weapon.atk }} · {{ label(weapon) }} {{ weapon.main.value }}</p>
             </div>
           </div>
         } @else {
@@ -50,7 +50,7 @@ import { ScenarioPickerComponent } from './scenario-picker.component';
           <div class="flex flex-wrap items-center gap-3">
             <img [src]="'assets/img/weapons/' + weapon.id + '.webp'" alt="" class="h-12 w-12 shrink-0" (error)="$any($event.target).hidden = true" />
             <div class="min-w-0 flex-1">
-              <p class="text-xs text-mute">ATK {{ weapon.atk }} · {{ label(weapon) }} {{ weapon.main.value }}</p>
+              <p class="text-xs text-mute">{{ 'char.attr.dmg' | transloco }} {{ weapon.atk }} · {{ label(weapon) }} {{ weapon.main.value }}</p>
               <div role="group" [attr.aria-label]="'char.weapon.rank' | transloco" class="mt-1 flex gap-1">
                 @for (value of ranks; track value) {
                   <button type="button" class="ui-icon-btn h-8 w-10 text-sm font-bold" [attr.aria-pressed]="rank() === value"
