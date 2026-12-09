@@ -1,10 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { CHARACTERS } from '../data/characters';
 
 const ELEMENTS = ['aero', 'glacio', 'electro', 'fusion', 'havoc', 'spectro'];
 
-/** Element and name filters plus a grid of every character; one click on a card emits its id. */
+/** One card: `icon` is the portrait, `type` the element */
+export interface GridItem { id: string; icon: string; type: string; name: string }
+
+/** Element and name filters plus a grid of characters (every character by default); one click on a card emits its id. */
 @Component({
   selector: 'app-character-grid',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -43,6 +46,7 @@ const ELEMENTS = ['aero', 'glacio', 'electro', 'fusion', 'havoc', 'spectro'];
   `
 })
 export class CharacterGridComponent {
+  items = input<GridItem[]>(CHARACTERS);
   picked = output<string>();
 
   protected elements = ELEMENTS;
@@ -50,7 +54,7 @@ export class CharacterGridComponent {
   protected search = signal('');
   protected visible = computed(() => {
     const name = this.search().trim().toLowerCase();
-    return CHARACTERS.filter(c => (!this.filter() || c.type === this.filter()) && (!name || c.name.toLowerCase().includes(name)));
+    return this.items().filter(c => (!this.filter() || c.type === this.filter()) && (!name || c.name.toLowerCase().includes(name)));
   });
 
   protected toggle(element: string) {

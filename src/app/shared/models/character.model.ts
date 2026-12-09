@@ -54,6 +54,9 @@ export class Character implements Stats {
     /** Resonance Chain (0 to 6); each node needs the previous ones, so S3 has S1 to S3 active */
     chain: number = 0;
 
+    /** Favorites stay in the tab strip; the others are opened from the list of saved characters */
+    favorite: boolean = false;
+
     /** What each source adds to the attributes, as last applied (empty without a base); shown in the breakdown of each attribute */
     statSources: StatSource[] = [];
 
@@ -104,6 +107,7 @@ export class Character implements Stats {
             const weapon = load.weapon && getWeapon(load.weapon.id);
             this.weapon = weapon && weapon.type === data.weapon && [1, 2, 3, 4, 5].includes(load.weapon!.rank) ? { ...load.weapon! } : null;
             this.name = load.name;
+            this.favorite = load.favorite ?? false;
         }
         this.data = chainData(this.baseData, this.chain);
         this.applyEchoSet();

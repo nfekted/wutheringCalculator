@@ -44,6 +44,10 @@
           <button type="button" class="ui-icon-btn" [attr.aria-label]="'char.rename' | transloco" (click)="nameEdit.set(true)">
             <span class="material-symbols-outlined" aria-hidden="true">edit</span>
           </button>
+          <button type="button" class="ui-icon-btn" [attr.aria-label]="'char.favorite' | transloco" [attr.aria-pressed]="character().favorite"
+            [title]="'char.favorite' | transloco" [class.text-best]="character().favorite" (click)="toggleFavorite()">
+            <span class="material-symbols-outlined" aria-hidden="true" [style.font-variation-settings]="character().favorite ? '\'FILL\' 1' : null">star</span>
+          </button>
         }
       </div>
 

@@ -127,6 +127,11 @@ export class CharacterComponent {
     this.calculate();
   }
 
+  protected toggleFavorite() {
+    this.character().favorite = !this.character().favorite;
+    this.changed.emit();
+  }
+
   protected finishNameEdit() {
     this.nameEdit.set(false);
     this.changed.emit();

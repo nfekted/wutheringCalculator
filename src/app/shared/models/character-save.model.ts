@@ -28,6 +28,7 @@ export class CharacterSave {
     chain?: number;
     echoSet?: (EchoSlot | null)[];
     weapon?: WeaponSlot | null;
+    favorite?: boolean;
 
     constructor(char: Character) {
         this.index = char.index;
@@ -53,5 +54,6 @@ export class CharacterSave {
         this.chain = char.chain;
         this.echoSet = char.echoSet.map(slot => slot && structuredClone(slot));
         this.weapon = char.weapon && { ...char.weapon };
+        this.favorite = char.favorite;
     }
 }

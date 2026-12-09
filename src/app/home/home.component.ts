@@ -9,6 +9,7 @@ import { StorageService } from '../shared/services/storage.service';
 import { getCharacterData } from '../data/characters';
 import { CharacterPickerComponent } from './character-picker.component';
 import { CharacterGridComponent } from './character-grid.component';
+import { RosterModalComponent } from './roster-modal.component';
 import { Team } from '../shared/models/team.model';
 import { TeamsModalComponent, TeamsModalData } from '../teams/teams-modal.component';
 
@@ -26,6 +27,8 @@ export class HomeComponent {
 
   characters = signal<Array<Character>>([]);
   selected = signal<Character | null>(null);
+  /** Shared tab of the non-favorites: the last one selected, kept while favorites are selected */
+  extra = signal<Character | null>(null);
   loaded = signal(false);
   teams = signal<Team[]>([]);
 
@@ -39,24 +42,43 @@ export class HomeComponent {
     if (id) this.createNew(id);
   }
 
+  async openRoster() {
+    const ref = this.dialog.open<number>(RosterModalComponent, { data: this.characters(), backdropClass: 'app-backdrop', ariaLabelledBy: 'roster-title' });
+    const index = await firstValueFrom(ref.closed);
+    const char = this.characters().find(c => c.index === index);
+    if (char) this.select(char);
+  }
+
+  /** Favorites in order, then the shared tab of the non-favorites */
+  tabs(): Character[] {
+    const extra = this.extra();
+    const favorites = this.characters().filter(c => c.favorite);
+    return extra && !extra.favorite ? [...favorites, extra] : favorites;
+  }
+
   openTeams() {
     const data: TeamsModalData = { characters: this.characters(), teams: this.teams };
     this.dialog.open(TeamsModalComponent, { data, backdropClass: 'app-backdrop', ariaLabelledBy: 'teams-title' });
   }
 
-  select(character: Character) {
+  select(character: Character | null) {
     this.selected.set(character);
+    if (character && !character.favorite) this.extra.set(character);
   }
 
   createNew(id: string, load?: CharacterSave) {
     const char = new Character(this.characters().length, getCharacterData(id), load);
     this.characters.update(list => [...list, char]);
-    this.selected.set(char);
 
-    if (!load) this.save();
+    if (!load) {
+      this.select(char);
+      this.save();
+    }
   }
 
   save() {
+    // Unfavoriting the open character keeps it in the shared tab
+    this.select(this.selected());
     this.storage.saveCharacters(this.characters());
   }
 
@@ -67,7 +89,7 @@ export class HomeComponent {
       this.createNew(c.icon, c);
     }
     this.teams.set(await this.storage.loadTeams());
-    this.selected.set(this.characters()[0] ?? null);
+    this.select(this.characters().find(c => c.favorite) ?? this.characters()[0] ?? null);
     this.loaded.set(true);
   }
 
@@ -78,7 +100,8 @@ export class HomeComponent {
     }
 
     this.characters.set(list);
-    this.selected.set(list[Math.min(index, list.length - 1)] ?? null);
+    if (!list.includes(this.extra()!)) this.extra.set(null);
+    this.select(list.find(c => c.favorite) ?? list[0] ?? null);
     this.save();
 
     // Teams keep the slot of the removed character empty; the others follow the new indexes

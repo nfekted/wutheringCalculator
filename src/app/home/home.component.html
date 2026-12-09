@@ -16,7 +16,7 @@
   } @else {
     <div class="flex items-center gap-2">
       <div role="tablist" [attr.aria-label]="'home.roster' | transloco" class="flex min-w-0 flex-1 gap-1 overflow-x-auto p-0.5">
-        @for (c of characters(); track c.index) {
+        @for (c of tabs(); track c.index) {
           <button type="button" role="tab" [id]="'tab-' + c.index" [attr.aria-selected]="c === selected()"
             [attr.aria-controls]="'panel-' + c.index" [tabindex]="c === selected() ? 0 : -1"
             class="flex shrink-0 items-center gap-2 rounded-sm border px-3 py-2 text-sm hover:text-ink"
@@ -30,6 +30,10 @@
           </button>
         }
       </div>
+      <button type="button" class="ui-btn ui-btn-secondary shrink-0" (click)="openRoster()">
+        <img src="assets/img/icons/character.svg" alt="" class="ui-glyph h-5 w-5" />
+        <span class="hidden sm:inline">{{ 'home.rosterButton' | transloco }}</span>
+      </button>
       <button type="button" class="ui-btn ui-btn-secondary shrink-0" (click)="openTeams()">
         <span class="material-symbols-outlined" aria-hidden="true">groups</span>
         <span class="hidden sm:inline">{{ 'home.teams.button' | transloco }}</span>
